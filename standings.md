@@ -22,11 +22,11 @@ Whether you're fighting for the top spot or just trying not to finish last, this
 
 | Name         | Pts | Wins | Losses | Win  %  |
 |--------------|-----|------|--------|---------|
-| Sco**        | 89  | 87   | 31     | 74%     |
-| Kellz**      | 89  | 87   | 32     | 73%     |
-| Lil Jev      | 88  | 88   | 30     | 75%     |
-| talesofderp* | 88  | 87   | 32     | 73%     |
-| HighFi       | 87  | 87   | 32     | 73%     |
-| AgentPK*     | 85  | 84   | 34     | 71%     |
-| Tyler**      | 81  | 79   | 31     | 72%     |
+| Lil Jev      | 95  | 95   | 32     | 75%     |
+| Kellz**      | 94  | 92   | 36     | 72%     |
+| talesofderp* | 93  | 92   | 36     | 72%     |
+| HighFi       | 93  | 93   | 35     | 73%     |
+| Sco**        | 92  | 90   | 35     | 72%     |
+| AgentPK*     | 91  | 90   | 37     | 71%     |
+| Tyler**      | 86  | 84   | 35     | 71%     |
 | Juicy Booty* | 48  | 47   | 14     | 77%     |
