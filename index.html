@@ -4,23 +4,27 @@ title: FEBU
 subtitle: All Ducks All Day, Everyday.
 ---
 
-<div class="homepage-widgets">
+<div class="homepage-widgets" id="homepage-widgets">
 
-    <div id="scoreboard-widget"></div>
+ <div id="scoreboard-widget"></div>
 
-    <div id="standings-widget"></div>
+ <div id="standings-widget"></div>
 
 </div>
 
 <div id="febu-ticker">
 
-    <div class="ticker-label">
-        🚨 FEBU ALERT
-    </div>
+ <div class="ticker-label">
 
-    <div class="ticker-message">
-        <span id="ticker-text"></span>
-    </div>
+ 🚨 FEBU ALERT
+
+ </div>
+
+ <div class="ticker-message">
+
+ <span id="ticker-text"></span>
+
+ </div>
 
 </div>
 
@@ -31,295 +35,190 @@ subtitle: All Ducks All Day, Everyday.
 .page-content,
 .main-content,
 .container{
-
-    max-width:1400px !important;
-
+ max-width:1400px !important;
 }
 
 /* Prevent bottom ticker from covering content */
 
 body{
-
-    padding-bottom:70px;
-
+ padding-bottom:70px;
 }
 
-    
+/* Hide widgets during offseason */
+
+.offseason-hidden{
+ display:none !important;
+}
+
 /* Homepage Layout */
 
 .homepage-widgets{
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:stretch;
-
-    gap:25px;
-
-    max-width:1100px;
-
-    margin:0 auto 25px auto;
-
+ display:flex;
+ justify-content:center;
+ align-items:stretch;
+ gap:25px;
+ max-width:1100px;
+ margin:0 auto 25px auto;
 }
 
 /* Game Widget */
 
 #scoreboard-widget{
-
-    width:725px;
-
-    flex:none;
-
+ width:725px;
+ flex:none;
 }
 
 /* Standings Widget */
 
 #standings-widget{
-
-    width:350px;
-
-    flex:0 0 350px;
-
+ width:350px;
+ flex:0 0 350px;
 }
 
 /* Standings Card */
 
 .febu-standings-card{
-
-    background:white;
-
-    border-radius:12px;
-
-    padding:20px;
-
-    border-left:6px solid #013220;
-
-    border-right:6px solid #FEE123;
-
-    box-shadow:
-        0 4px 15px rgba(0,0,0,.15),
-        0 0 12px rgba(1,50,32,.18);
-
-    height:100%;
-
-    box-sizing:border-box;
-
+ background:white;
+ border-radius:12px;
+ padding:20px;
+ border-left:6px solid #013220;
+ border-right:6px solid #FEE123;
+ box-shadow:
+ 0 4px 15px rgba(0,0,0,.15),
+ 0 0 12px rgba(1,50,32,.18);
+ height:100%;
+ box-sizing:border-box;
 }
 
 .febu-standings-card h3{
-
-    margin-top:0;
-
-    margin-bottom:8px;
-
-    text-align:center;
-
-    color:#013220;
-
-    font-size:2rem;
-
-    font-weight:800;
-
+ margin-top:0;
+ margin-bottom:8px;
+ text-align:center;
+ color:#013220;
+ font-size:2rem;
+ font-weight:800;
 }
 
 .standings-note{
-
-    text-align:center;
-
-    color:#666;
-
-    margin-bottom:20px;
-
-    font-size:.9rem;
-
-    font-style:italic;
-
+ text-align:center;
+ color:#666;
+ margin-bottom:20px;
+ font-size:.9rem;
+ font-style:italic;
 }
 
 .standings-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    padding:12px 0;
-
-    border-bottom:1px solid #eee;
-
-    font-weight:600;
-
+ display:flex;
+ justify-content:space-between;
+ padding:12px 0;
+ border-bottom:1px solid #eee;
+ font-weight:600;
 }
 
-
 .standings-footer{
-
-    text-align:center;
-
-    margin-top:20px;
-
-    padding-top:15px;
-
-    border-top:1px solid #ddd;
-
-    color:#666;
-
-    font-weight:600;
-
+ text-align:center;
+ margin-top:20px;
+ padding-top:15px;
+ border-top:1px solid #ddd;
+ color:#666;
+ font-weight:600;
 }
 
 /* ESPN-Style Alert Bar */
 
 #febu-ticker{
-
-    position:fixed;
-
-    bottom:0;
-
-    left:0;
-
-    width:100%;
-
-    display:flex;
-
-    align-items:center;
-
-    z-index:9999;
-
-    overflow:hidden;
-
-      box-shadow:0 -2px 15px rgba(0,0,0,.20);
-
-    margin:0;
-
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ display:flex;
+ align-items:center;
+ z-index:9999;
+ overflow:hidden;
+ box-shadow:0 -2px 15px rgba(0,0,0,.20);
+ margin:0;
 }
 
 .ticker-label{
-
-    background:#FEE123;
-
-    color:#013220;
-
-    font-weight:800;
-
-    padding:14px 20px;
-
-    white-space:nowrap;
-
-    animation:pulseAlert 2s infinite;
-
+ background:#FEE123;
+ color:#013220;
+ font-weight:800;
+ padding:14px 20px;
+ white-space:nowrap;
+ animation:pulseAlert 2s infinite;
 }
 
 @keyframes pulseAlert{
-
-    0%{
-        box-shadow:0 0 0 rgba(254,225,35,0);
-    }
-
-    50%{
-        box-shadow:0 0 15px rgba(254,225,35,.7);
-    }
-
-    100%{
-        box-shadow:0 0 0 rgba(254,225,35,0);
-    }
-
+ 0%{
+  box-shadow:0 0 0 rgba(254,225,35,0);
+ }
+ 50%{
+  box-shadow:0 0 15px rgba(254,225,35,.7);
+ }
+ 100%{
+  box-shadow:0 0 0 rgba(254,225,35,0);
+ }
 }
 
-
 .ticker-message{
-
-    flex:1;
-
-    background:#013220;
-
-    color:white;
-
-    padding:14px 20px;
-
-    font-weight:600;
-
-    overflow:hidden;
-
-    white-space:nowrap;
-
+ flex:1;
+ background:#013220;
+ color:white;
+ padding:14px 20px;
+ font-weight:600;
+ overflow:hidden;
+ white-space:nowrap;
 }
 
 #ticker-text{
-
-    display:inline-block;
-
-    white-space:nowrap;
-
-    padding-left:100%;
-
-    animation:scrollTicker 45s linear infinite;
-
+ display:inline-block;
+ white-space:nowrap;
+ padding-left:100%;
+ animation:scrollTicker 45s linear infinite;
 }
 
-  @keyframes scrollTicker{
-
-    from{
-        transform:translateX(0);
-    }
-
-    to{
-        transform:translateX(-50%);
-    }
-
+@keyframes scrollTicker{
+ from{
+  transform:translateX(0);
+ }
+ to{
+  transform:translateX(-50%);
+ }
 }
 
 /* Mobile */
 
-@media (max-width: 768px){
+@media (max-width:768px){
 
-    .homepage-widgets{
+ .homepage-widgets{
+  flex-direction:column;
+  align-items:center;
+  max-width:100%;
+ }
 
-        flex-direction:column;
+ #scoreboard-widget{
+  width:100%;
+  max-width:725px;
+ }
 
-        align-items:center;
+ #standings-widget{
+  width:100%;
+  max-width:400px;
+ }
 
-        max-width:100%;
+ #febu-ticker{
+  flex-direction:column;
+ }
 
-    }
+ .ticker-label{
+  width:100%;
+  text-align:center;
+ }
 
-    #scoreboard-widget{
-
-        width:100%;
-
-        max-width:725px;
-
-    }
-
-    #standings-widget{
-
-        width:100%;
-
-        max-width:400px;
-
-    }
-
-    #febu-ticker{
-
-        flex-direction:column;
-
-    }
-
-    .ticker-label{
-
-        width:100%;
-
-        text-align:center;
-
-    }
-
-    .ticker-message{
-
-        width:100%;
-
-        text-align:center;
-
-    }
+ .ticker-message{
+  width:100%;
+  text-align:center;
+ }
 
 }
 
@@ -327,267 +226,267 @@ body{
 
 <script>
 
+const offseason = true; // CHANGE TO FALSE WHEN THE SEASON STARTS
+
+/* Hide widgets during offseason */
+
+if (offseason) {
+ document.addEventListener("DOMContentLoaded", () => {
+  document
+   .getElementById("homepage-widgets")
+   .classList.add("offseason-hidden");
+ });
+}
+
 /* ======================
    GAME WIDGET
 ====================== */
 
+if (!offseason) {
+
 fetch('/assets/data/next-game.json')
-  .then(response => response.json())
-  .then(game => {
 
-    const kickoff = new Date(game.kickoff + " EST");
+ .then(response => response.json())
 
-    function updateCountdown() {
-      const now = new Date();
-      const diff = kickoff - now;
+ .then(game => {
 
-      if (diff <= 0) {
-        return "GAME DAY!";
-      }
+ const kickoff = new Date(game.kickoff + " EST");
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+ function updateCountdown() {
 
-      return `${days}d ${hours}h ${minutes}m`;
-    }
+ const now = new Date();
+ const diff = kickoff - now;
 
-    function getChaosLevel() {
-      const now = new Date();
-      const diff = kickoff - now;
+ if (diff <= 0) {
+  return "GAME DAY!";
+ }
 
-      if (diff <= 0) {
-        return 100;
-      }
+ const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+ const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+ const minutes = Math.floor((diff / (1000 * 60)) % 60);
 
-      const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+ return `${days}d ${hours}h ${minutes}m`;
 
-      const progress = 1 - (diff / oneWeekMs);
+ }
 
-      let chaos = 42 + (progress * 58);
+ function getChaosLevel() {
 
-      chaos = Math.max(42, Math.min(100, chaos));
+ const now = new Date();
+ const diff = kickoff - now;
 
-      return chaos;
-    }
+ if (diff <= 0) {
+  return 100;
+ }
 
-    const initialChaos = getChaosLevel();
+ const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+ const progress = 1 - (diff / oneWeekMs);
 
-    const widget = `
-      <div class="scoreboard-widget">
+ let chaos = 42 + (progress * 58);
 
-        <div class="sb-countdown">
-          Kickoff in:
-          <span id="kickoff-timer">${updateCountdown()}</span>
-        </div>
+ chaos = Math.max(42, Math.min(100, chaos));
 
-        <div class="sb-header-row">
+ return chaos;
+ }
 
-          <img
-            class="sb-logo-left"
-            src="${game.oregonLogo}"
-            alt="Oregon">
+ const initialChaos = getChaosLevel();
 
-          <div class="sb-header-center">
-            OREGON vs ${game.opponent}
-          </div>
+ const widget = `
+ <div class="scoreboard-widget">
 
-          <img
-            class="sb-logo-right"
-            src="${game.opponentLogo}"
-            alt="${game.opponent}">
-        </div>
+  <div class="sb-countdown">
+   Kickoff in:
+   <span id="kickoff-timer">${updateCountdown()}</span>
+  </div>
 
-        <div class="sb-details">
+  <div class="sb-header-row">
 
-          <p>
-            <strong>Date:</strong>
-            ${game.date} — ${game.time}
-          </p>
+   <img
+   class="sb-logo-left"
+   src="${game.oregonLogo}"
+   alt="Oregon">
 
-          <p>
-            <strong>TV:</strong>
-            ${game.tv}
-          </p>
+   <div class="sb-header-center">
+    OREGON vs ${game.opponent}
+   </div>
 
-          <p>
-            <strong>Oregon Record:</strong>
-            ${game.oregonRecord}
-          </p>
+   <img
+   class="sb-logo-right"
+   src="${game.opponentLogo}"
+   alt="${game.opponent}">
 
-          <p>
-            <strong>${game.opponent} Record:</strong>
-            ${game.opponentRecord}
-          </p>
+  </div>
 
-          <p>
-            <strong>FEBU Spread:</strong>
-            ${game.spread}
-          </p>
+  <div class="sb-details">
 
-          <div class="chaos-meter-container">
+   <p><strong>Date:</strong> ${game.date} — ${game.time}</p>
 
-            <div class="chaos-meter-bar">
-              <div
-                class="chaos-meter-fill"
-                id="chaos-fill"
-                style="width:${initialChaos}%;">
-              </div>
-            </div>
+   <p><strong>TV:</strong> ${game.tv}</p>
 
-            <div
-              class="chaos-meter-percent"
-              id="chaos-percent">
-              Chaos Level: ${initialChaos.toFixed(1)}%
-            </div>
+   <p><strong>Oregon Record:</strong> ${game.oregonRecord}</p>
 
-          </div>
+   <p><strong>${game.opponent} Record:</strong> ${game.opponentRecord}</p>
 
-        </div>
+   <p><strong>FEBU Spread:</strong> ${game.spread}</p>
 
-      </div>
-    `;
+   <div class="chaos-meter-container">
 
-    document.getElementById('scoreboard-widget').innerHTML =
-      widget;
+    <div class="chaos-meter-bar">
 
-    function updateWidget() {
+     <div
+      class="chaos-meter-fill"
+      id="chaos-fill"
+      style="width:${initialChaos}%;">
+     </div>
 
-      const timer =
-        document.getElementById('kickoff-timer');
+    </div>
 
-      if (timer) {
-        timer.textContent =
-          updateCountdown();
-      }
+    <div
+     class="chaos-meter-percent"
+     id="chaos-percent">
 
-      const chaos =
-        getChaosLevel();
+     Chaos Level: ${initialChaos.toFixed(1)}%
 
-      const fill =
-        document.getElementById('chaos-fill');
+    </div>
 
-      const percent =
-        document.getElementById('chaos-percent');
+   </div>
 
-      if (fill) {
+  </div>
 
-        fill.style.width =
-          `${chaos}%`;
+ </div>
+ `;
 
-        if (chaos < 60) {
-          fill.style.background =
-            '#32cd32';
-        }
-        else if (chaos < 80) {
-          fill.style.background =
-            '#ffcc00';
-        }
-        else {
-          fill.style.background =
-            '#ff3333';
-        }
-      }
+ document.getElementById('scoreboard-widget').innerHTML = widget;
 
-      if (percent) {
-        percent.textContent =
-          `Chaos Level: ${chaos.toFixed(1)}%`;
-      }
-    }
+ function updateWidget() {
 
-    updateWidget();
+  const timer =
+  document.getElementById('kickoff-timer');
 
-    setInterval(updateWidget, 1000);
+  if (timer) {
+   timer.textContent = updateCountdown();
+  }
 
-  })
-  .catch(error => {
-    console.error(
-      'Error loading game widget:',
-      error
-    );
-  });
+  const chaos = getChaosLevel();
+
+  const fill =
+  document.getElementById('chaos-fill');
+
+  const percent =
+  document.getElementById('chaos-percent');
+
+  if (fill) {
+
+   fill.style.width = `${chaos}%`;
+
+   if (chaos < 60) {
+    fill.style.background = '#32cd32';
+   }
+   else if (chaos < 80) {
+    fill.style.background = '#ffcc00';
+   }
+   else {
+    fill.style.background = '#ff3333';
+   }
+
+  }
+
+  if (percent) {
+   percent.textContent =
+   `Chaos Level: ${chaos.toFixed(1)}%`;
+  }
+
+ }
+
+ updateWidget();
+ setInterval(updateWidget, 1000);
+
+})
+
+.catch(error => {
+
+ console.error(
+  'Error loading game widget:',
+  error
+ );
+
+});
+
+}
+
 /* ======================
    STANDINGS WIDGET
 ====================== */
 
+if (!offseason) {
+
 fetch('/assets/data/standings.json')
-    .then(response => response.json())
-    .then(data => {
 
-        let html = `
+ .then(response => response.json())
 
-        <div class="febu-standings-card">
+ .then(data => {
 
-            <h3>${data.headline}</h3>
+ let html = `
+ <div class="febu-standings-card">
 
-            <div class="standings-note">
-                ${data.subtitle}
-            </div>
+  <h3>${data.headline}</h3>
 
-        `;
+  <div class="standings-note">
+   ${data.subtitle}
+  </div>
+ `;
 
-        data.standings.forEach(player => {
+ data.standings.forEach(player => {
 
-            html += `
+  html += `
+  <div class="standings-row">
 
-            <div class="standings-row">
+   <span>${player.place}. ${player.name}</span>
 
-                <span>
-                    ${player.place}. ${player.name}
-                </span>
+   <span>${player.points}</span>
 
-                <span>
-                    ${player.points}
-                </span>
+  </div>
+  `;
 
-            </div>
+ });
 
-            `;
+ html += `
+ <div class="standings-footer">
+  Chaos Remains On The Menu 🌯
+ </div>
 
-        });
+ </div>
+ `;
 
-        html += `
+ document
+  .getElementById("standings-widget")
+  .innerHTML = html;
 
-    <div class="standings-footer">
+ });
 
-        Chaos Remains On The Menu 🌯
-
-    </div>
-
-</div>
-
-`;
-
-        document
-            .getElementById(
-                "standings-widget"
-            )
-            .innerHTML = html;
-
-    });
+}
 
 /* ======================
    ALERT TICKER
 ====================== */
 
 fetch('/assets/data/alerts.json')
-    .then(response => response.json())
-    .then(data => {
 
-        const febuAlerts =
-            data.alerts;
+ .then(response => response.json())
 
-        const tickerContent =
-    febuAlerts.join(
-        " 🦆 "
-    );
+ .then(data => {
 
-document
-    .getElementById("ticker-text")
-    .innerHTML =
-    tickerContent +
-    " 🦆 🦆 🦆 " +
-    tickerContent;
-    });
+ const febuAlerts = data.alerts;
+
+ const tickerContent =
+  febuAlerts.join(" 🦆 ");
+
+ document
+  .getElementById("ticker-text")
+  .innerHTML =
+   tickerContent +
+   " 🦆 🦆 🦆 " +
+   tickerContent;
+
+ });
 
 </script>
