@@ -409,15 +409,15 @@ document
     try {
 
       canvas = await html2canvas(
-  card,
-  {
-    scale: 2,
-    useCORS: true,
-    allowTaint: false,
-    backgroundColor: '#0A0A0A',
-    logging: false
-  }
-);
+        card,
+        {
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#0A0A0A',
+          logging: false
+        }
+      );
 
     } finally {
 
@@ -446,8 +446,11 @@ document
         }
       );
 
-      // iPhone / iPad
+      const isIOS =
+      /iPad|iPhone|iPod/.test(navigator.userAgent);
+
       if (
+        isIOS &&
         navigator.share &&
         navigator.canShare &&
         navigator.canShare({ files: [file] })
@@ -470,7 +473,8 @@ document
 
       }
 
-      // Desktop / Android fallback
+      // Desktop / Android download
+
       const url =
       URL.createObjectURL(blob);
 
@@ -479,14 +483,18 @@ document
 
       link.href = url;
       link.download = file.name;
+      link.style.display = 'none';
 
       document.body.appendChild(link);
+
       link.click();
-      document.body.removeChild(link);
 
       setTimeout(() => {
+
+        document.body.removeChild(link);
         URL.revokeObjectURL(url);
-      }, 1000);
+
+      }, 100);
 
     }, 'image/png');
 
