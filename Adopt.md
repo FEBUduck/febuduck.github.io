@@ -82,12 +82,13 @@ title: Adopt a Recruit
 
 .card-main {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: stretch;
 }
 
 .photo-section {
-    flex: 1 1 400px;
-    min-width: 300px;
+    width: 35%;
+    min-width: 40%;
     background: #222;
 }
 
@@ -100,7 +101,7 @@ title: Adopt a Recruit
 }
 
 .info-section {
-    flex: 1 1 500px;
+    width: 65%;
     padding: 2rem;
 }
 
@@ -153,7 +154,11 @@ title: Adopt a Recruit
     }
 
     .info-section {
-        padding: 1.5rem;
+        padding: 1rem;
+    }
+
+    .field span {
+        font-size: 1.2rem;
     }
 }
 
