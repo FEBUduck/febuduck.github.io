@@ -143,54 +143,97 @@ title: Adopt a Recruit
 
 .export-mode {
  width: 900px !important;
- height: 500px !important;
+
+ min-height: 500px !important;
+
  max-width: none !important;
 
  display: flex;
+
  flex-direction: column;
 }
 
 .export-mode .card-header {
+
  flex: 0 0 auto;
+
+ font-size: 1.75rem;
+ padding: .75rem 1.5rem;
+
 }
 
 .export-mode .card-main {
+
  flex: 1 1 auto;
  min-height: 0;
+
 }
 
 .export-mode .card-footer {
+
  flex: 0 0 auto;
+
+ font-size: .9rem;
+ padding: .5rem;
+
 }
 
 .export-mode .photo-section {
+
  width: 40%;
  min-width: 40%;
+
 }
 
 .export-mode .photo-section img {
+
  width: 100%;
  height: 100%;
  object-fit: cover;
+
 }
 
 .export-mode .info-section {
+
  width: 60%;
- padding: 1.25rem;
+ padding: 1rem;
+
 }
 
-.export-mode .photo-section {
-  width: 40%;
-  min-width: 40%;
+.export-mode .info-section h2 {
+
+ font-size: clamp(1.8rem, 3vw, 2.5rem);
+ line-height: .9;
+ margin-bottom: .5rem;
+ word-break: break-word;
+
 }
 
-.export-mode .photo-section img {
-  height: 100%;
-  object-fit: cover;
+.export-mode .stars {
+
+ font-size: 1.75rem;
+ margin-top: .25rem;
+ margin-bottom: 1rem;
+
 }
 
-.export-mode .info-section {
- width: 60%;
+.export-mode .field {
+
+ margin-bottom: .5rem;
+
+}
+
+.export-mode .field strong {
+
+ font-size: .9rem;
+
+}
+
+.export-mode .field span {
+
+ font-size: 1.1rem;
+ line-height: 1.2;
+
 }
 
 @media (max-width: 768px) {
