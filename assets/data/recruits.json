@@ -5,7 +5,7 @@
     "stars": 5,
     "highSchool": "Millbrook",
     "location": "Raleigh, NC",
-    "image": "/assets/images/recruits/rashad-streets.png"
+    "image": "/assets/images/recruits/rashad-streets.webp"
   },
   {
     "name": "Dakota Guerrant",
@@ -13,7 +13,7 @@
     "stars": 4,
     "highSchool": "Harper Woods",
     "location": "Harper Woods, MI",
-    "image": "/assets/images/recruits/dakota-guerrant.png"
+    "image": "/assets/images/recruits/dakota-guerrant.webp"
   },
   {
     "name": "Tae Walden Jr.",
@@ -21,7 +21,7 @@
     "stars": 4,
     "highSchool": "Collierville",
     "location": "Collierville, TN",
-    "image": "/assets/images/recruits/tae-walden-jr.png"
+    "image": "/assets/images/recruits/tae-walden-jr.webp"
   },
   {
     "name": "Will Mencl",
@@ -29,7 +29,7 @@
     "stars": 4,
     "highSchool": "Chandler",
     "location": "Chandler, AZ",
-    "image": "/assets/images/recruits/will-mencl.png"
+    "image": "/assets/images/recruits/will-mencl.webp"
   },
   {
     "name": "Cameron Pritchett",
@@ -37,7 +37,7 @@
     "stars": 4,
     "highSchool": "Thompson",
     "location": "Alabaster, AL",
-    "image": "/assets/images/recruits/cameron-pritchett.png"
+    "image": "/assets/images/recruits/cameron-pritchett.webp"
   },
   {
     "name": "Semai Stanford",
@@ -45,7 +45,7 @@
     "stars": 4,
     "highSchool": "Broken Arrow",
     "location": "Broken Arrow, OK",
-    "image": "/assets/images/recruits/semai-stanford.png"
+    "image": "/assets/images/recruits/semai-stanford.webp"
   },
   {
     "name": "Xavier Sabb",
@@ -53,7 +53,7 @@
     "stars": 4,
     "highSchool": "Glassboro",
     "location": "Glassboro, NJ",
-    "image": "/assets/images/recruits/xavier-sabb.png"
+    "image": "/assets/images/recruits/xavier-sabb.webp"
   },
   {
     "name": "CaDarius McMiller",
@@ -61,7 +61,7 @@
     "stars": 4,
     "highSchool": "Tyler",
     "location": "Tyler, TX",
-    "image": "/assets/images/recruits/cadarius-mcmiller.png"
+    "image": "/assets/images/recruits/cadarius-mcmiller.webp"
   },
   {
     "name": "Brayton Feister",
@@ -69,7 +69,7 @@
     "stars": 4,
     "highSchool": "Massillon Washington",
     "location": "Massillon, OH",
-    "image": "/assets/images/recruits/brayton-feister.png"
+    "image": "/assets/images/recruits/brayton-feister.webp"
   },
   {
     "name": "Avery Michael",
@@ -77,7 +77,7 @@
     "stars": 4,
     "highSchool": "Turlock",
     "location": "Turlock, CA",
-    "image": "/assets/images/recruits/avery-michael.png"
+    "image": "/assets/images/recruits/avery-michael.webp"
   },
   {
     "name": "Zane Rowe",
@@ -85,7 +85,7 @@
     "stars": 4,
     "highSchool": "Denton Guyer",
     "location": "Denton, TX",
-    "image": "/assets/images/recruits/zane-rowe.png"
+    "image": "/assets/images/recruits/zane-rowe.webp"
   },
   {
     "name": "Toa Stalele",
@@ -93,7 +93,7 @@
     "stars": 4,
     "highSchool": "Mililani",
     "location": "Mililani, HI",
-    "image": "/assets/images/recruits/toa-stalele.png"
+    "image": "/assets/images/recruits/toa-stalele.webp"
   },
   {
     "name": "Hayden Stepp",
@@ -101,7 +101,7 @@
     "stars": 4,
     "highSchool": "Bishop Gorman",
     "location": "Las Vegas, NV",
-    "image": "/assets/images/recruits/hayden-stepp.png"
+    "image": "/assets/images/recruits/hayden-stepp.webp"
   },
   {
     "name": "Josh Christensen",
@@ -109,7 +109,7 @@
     "stars": 4,
     "highSchool": "Lake Oswego",
     "location": "Lake Oswego, OR",
-    "image": "/assets/images/recruits/josh-christensen.png"
+    "image": "/assets/images/recruits/josh-christensen.webp"
   },
   {
     "name": "Cameron Wagner",
@@ -117,7 +117,7 @@
     "stars": 4,
     "highSchool": "St. Joseph-Ogden",
     "location": "St. Joseph, IL",
-    "image": "/assets/images/recruits/cameron-wagner.png"
+    "image": "/assets/images/recruits/cameron-wagner.webp"
   },
   {
     "name": "Gus Corsair",
@@ -125,7 +125,7 @@
     "stars": 4,
     "highSchool": "Hays",
     "location": "Hays, KS",
-    "image": "/assets/images/recruits/gus-corsair.png"
+    "image": "/assets/images/recruits/gus-corsair.webp"
   },
   {
     "name": "Malakai Taufou",
@@ -133,7 +133,7 @@
     "stars": 3,
     "highSchool": "Junipero Serra",
     "location": "San Mateo, CA",
-    "image": "/assets/images/recruits/malakai-taufou.png"
+    "image": "/assets/images/recruits/malakai-taufou.webp"
   },
   {
     "name": "Javian Jones-Priest",
@@ -141,7 +141,7 @@
     "stars": 3,
     "highSchool": "Arlington Martin",
     "location": "Arlington, TX",
-    "image": "/assets/images/recruits/javian-jones-priest.png"
+    "image": "/assets/images/recruits/javian-jones-priest.webp"
   },
   {
     "name": "Brandon Lockley",
@@ -149,7 +149,7 @@
     "stars": 3,
     "highSchool": "St. Joseph's Prep",
     "location": "Philadelphia, PA",
-    "image": "/assets/images/recruits/brandon-lockley.png"
+    "image": "/assets/images/recruits/brandon-lockley.webp"
   },
   {
     "name": "Josiah Molden",
@@ -157,7 +157,7 @@
     "stars": 3,
     "highSchool": "West Linn",
     "location": "West Linn, OR",
-    "image": "/assets/images/recruits/josiah-molden.png"
+    "image": "/assets/images/recruits/josiah-molden.webp"
   },
   {
     "name": "Anthony Cartwright III",
@@ -165,7 +165,7 @@
     "stars": 3,
     "highSchool": "Detroit Country Day",
     "location": "Franklin, MI",
-    "image": "/assets/images/recruits/anthony-cartwright-iii.png"
+    "image": "/assets/images/recruits/anthony-cartwright-iii.webp"
   },
   {
     "name": "Achilles Reyna",
@@ -173,7 +173,7 @@
     "stars": 3,
     "highSchool": "Rainier Beach",
     "location": "Seattle, WA",
-    "image": "/assets/images/recruits/achilles-reyna.png"
+    "image": "/assets/images/recruits/achilles-reyna.webp"
   },
   {
     "name": "Malachi Garlington",
@@ -181,7 +181,7 @@
     "stars": 3,
     "highSchool": "Adrienne C. Nelson",
     "location": "Happy Valley, OR",
-    "image": "/assets/images/recruits/malachi-garlington.png"
+    "image": "/assets/images/recruits/malachi-garlington.webp"
   },
   {
     "name": "Lex Mailangi",
@@ -189,7 +189,7 @@
     "stars": 3,
     "highSchool": "Mater Dei",
     "location": "Santa Ana, CA",
-    "image": "/assets/images/recruits/lex-mailangi.png"
+    "image": "/assets/images/recruits/lex-mailangi.webp"
   },
   {
     "name": "Sam Ngata",
@@ -197,7 +197,7 @@
     "stars": 3,
     "highSchool": "Olympus",
     "location": "Salt Lake City, UT",
-    "image": "/assets/images/recruits/sam-ngata.png"
+    "image": "/assets/images/recruits/sam-ngata.webp"
   },
   {
     "name": "Wesley Armstrong",
@@ -205,7 +205,7 @@
     "stars": 3,
     "highSchool": "Rainier Beach",
     "location": "Seattle, WA",
-    "image": "/assets/images/recruits/wesley-armstrong.png"
+    "image": "/assets/images/recruits/wesley-armstrong.webp"
   },
   {
     "name": "George VanSandt",
@@ -213,7 +213,7 @@
     "stars": 3,
     "highSchool": "Portland Central Catholic",
     "location": "Portland, OR",
-    "image": "/assets/images/recruits/george-vansandt.png"
+    "image": "/assets/images/recruits/george-vansandt.webp"
   },
   {
     "name": "Daniel Watkins",
@@ -221,7 +221,7 @@
     "stars": 3,
     "highSchool": "Coph-Jl-Lincoln C.C.",
     "location": "Wesson, MS",
-    "image": "/assets/images/recruits/daniel-watkins.png"
+    "image": "/assets/images/recruits/daniel-watkins.webp"
   },
   {
     "name": "Sean Chopoff",
@@ -229,7 +229,7 @@
     "stars": 3,
     "highSchool": "College of San Mateo",
     "location": "San Mateo, CA",
-    "image": "/assets/images/recruits/sean-chopoff.png"
+    "image": "/assets/images/recruits/sean-chopoff.webp"
   },
   {
     "name": "Relando Jefferson IV",
@@ -237,7 +237,7 @@
     "stars": 3,
     "highSchool": "Central East",
     "location": "Fresno, CA",
-    "image": "/assets/images/recruits/relando-jefferson-iv.png"
+    "image": "/assets/images/recruits/relando-jefferson-iv.webp"
   },
   {
     "name": "Amanaki Henoa",
@@ -245,6 +245,6 @@
     "stars": 3,
     "highSchool": "Layton Christian Academy",
     "location": "Layton, UT",
-    "image": "/assets/images/recruits/amanaki-henoa.png"
+    "image": "/assets/images/recruits/amanaki-henoa.webp"
   }
 ]
