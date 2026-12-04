@@ -7,7 +7,26 @@ title: Adopt a Recruit
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
+/* Force page to use most of the screen width */
 
+.main-content,
+.main-content-wrap,
+.page-content,
+.wrapper,
+.post-content {
+    max-width: 1600px !important;
+    width: 100% !important;
+}
+
+/* Make card wider */
+
+#card {
+    width: 1200px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+    
 :root {
     --oregon-green: #154733;
     --oregon-yellow: #FEE123;
@@ -61,10 +80,11 @@ title: Adopt a Recruit
 
 .card-main {
     display: flex;
+    min-height: 600px;
 }
 
 .photo-section {
-    width: 40%;
+    flex: 0 0 420px;
     background: #222;
 }
 
@@ -77,14 +97,14 @@ title: Adopt a Recruit
 }
 
 .info-section {
-    width: 60%;
+    flex: 1;
     padding: 40px;
 }
 
 .info-section h2 {
     margin: 0;
-    font-size: 64px;
-    line-height: 1;
+    font-size: 72px;
+    line-height: .95;
 }
 
 .stars {
