@@ -142,25 +142,14 @@ title: Adopt a Recruit
 }
 
 .export-mode {
- width: 900px !important;
-
- min-height: 500px !important;
-
+ width: 1200px !important;
+ height: 675px !important;
  max-width: none !important;
 
  display: flex;
-
  flex-direction: column;
 }
 
-.export-mode .card-header {
-
- flex: 0 0 auto;
-
- font-size: 1.75rem;
- padding: .75rem 1.5rem;
-
-}
 
 .export-mode .card-main {
 
@@ -169,14 +158,6 @@ title: Adopt a Recruit
 
 }
 
-.export-mode .card-footer {
-
- flex: 0 0 auto;
-
- font-size: .9rem;
- padding: .5rem;
-
-}
 
 .export-mode .photo-section {
 
@@ -194,48 +175,44 @@ title: Adopt a Recruit
 }
 
 .export-mode .info-section {
-
  width: 60%;
- padding: 1rem;
-
+ padding: 1.5rem;
 }
 
 .export-mode .info-section h2 {
-
- font-size: clamp(1.8rem, 3vw, 2.5rem);
- line-height: .9;
- margin-bottom: .5rem;
- word-break: break-word;
-
+ font-size: 3rem;
+ line-height: .95;
+ margin-bottom: .75rem;
 }
 
 .export-mode .stars {
-
- font-size: 1.75rem;
- margin-top: .25rem;
- margin-bottom: 1rem;
-
+ font-size: 2rem;
+ margin-top: .5rem;
+ margin-bottom: 1.25rem;
 }
 
 .export-mode .field {
-
- margin-bottom: .5rem;
-
+ margin-bottom: .75rem;
 }
 
 .export-mode .field strong {
-
- font-size: .9rem;
-
+ font-size: 1rem;
 }
 
 .export-mode .field span {
-
- font-size: 1.1rem;
+ font-size: 1.35rem;
  line-height: 1.2;
-
 }
 
+.export-mode .card-header {
+ font-size: 2rem;
+ padding: 1rem 2rem;
+}
+
+.export-mode .card-footer {
+ font-size: 1rem;
+ padding: .75rem;
+}
 @media (max-width: 768px) {
 
     .controls {
