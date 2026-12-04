@@ -141,19 +141,52 @@ title: Adopt a Recruit
     font-size: clamp(1rem, 1.5vw, 1.5rem);
 }
 
-    .export-mode {
+.export-mode {
  width: 900px !important;
  height: 500px !important;
  max-width: none !important;
+
+ display: flex;
+ flex-direction: column;
+}
+
+.export-mode .card-header {
+ flex: 0 0 auto;
 }
 
 .export-mode .card-main {
- height: 360px;
+ flex: 1 1 auto;
+ min-height: 0;
+}
+
+.export-mode .card-footer {
+ flex: 0 0 auto;
 }
 
 .export-mode .photo-section {
  width: 40%;
  min-width: 40%;
+}
+
+.export-mode .photo-section img {
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+}
+
+.export-mode .info-section {
+ width: 60%;
+ padding: 1.25rem;
+}
+
+.export-mode .photo-section {
+  width: 40%;
+  min-width: 40%;
+}
+
+.export-mode .photo-section img {
+  height: 100%;
+  object-fit: cover;
 }
 
 .export-mode .info-section {
@@ -356,17 +389,15 @@ document
     try {
 
       canvas = await html2canvas(
-        card,
-        {
-          width: 900,
-          height: 500,
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: '#0A0A0A',
-          logging: false
-        }
-      );
+  card,
+  {
+    scale: 2,
+    useCORS: true,
+    allowTaint: false,
+    backgroundColor: '#0A0A0A',
+    logging: false
+  }
+);
 
     } finally {
 
