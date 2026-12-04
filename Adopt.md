@@ -6,34 +6,18 @@ title: Adopt a Recruit
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
 <style>
-/* Force page to use most of the screen width */
 
-.main-content,
-.main-content-wrap,
-.page-content,
-.wrapper,
-.post-content {
-    max-width: 1600px !important;
-    width: 100% !important;
-}
-
-/* Make card wider */
-
-#card {
-    width: 1200px;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-    
 :root {
     --oregon-green: #154733;
     --oregon-yellow: #FEE123;
-    --dark-bg: #0a0a0a;
+    --dark-bg: #0A0A0A;
 }
 
 .container {
+    width: 100%;
     max-width: 1400px;
     margin: 0 auto;
     font-family: 'Oswald', sans-serif;
@@ -41,9 +25,9 @@ title: Adopt a Recruit
 
 .controls {
     display: flex;
-    gap: 15px;
     flex-wrap: wrap;
-    margin-bottom: 25px;
+    gap: 1rem;
+    margin-bottom: 2rem;
 }
 
 .controls-group {
@@ -52,108 +36,124 @@ title: Adopt a Recruit
 }
 
 .controls label {
-    margin-bottom: 5px;
     font-weight: 700;
+    margin-bottom: 6px;
 }
 
 .controls select,
 .controls input {
     padding: 12px;
-    font-size: 18px;
-    min-width: 300px;
+    font-size: 1rem;
+    min-width: 250px;
+}
+
+#downloadCardBtn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    background: var(--oregon-green);
+    transition: 0.2s;
+}
+
+#downloadCardBtn:hover {
+    filter: brightness(115%);
 }
 
 #card {
+    width: 100%;
     background: var(--dark-bg);
     color: white;
     border: 4px solid var(--oregon-green);
     overflow: hidden;
+    border-radius: 10px;
 }
 
 .card-header {
     background: var(--oregon-green);
-    padding: 20px 30px;
-    font-size: 42px;
+    padding: 1.25rem 2rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 700;
-    letter-spacing: 1px;
 }
 
 .card-main {
     display: flex;
-    min-height: 600px;
+    flex-wrap: wrap;
 }
 
 .photo-section {
-    flex: 0 0 420px;
+    flex: 1 1 400px;
+    min-width: 300px;
     background: #222;
 }
 
 .photo-section img {
     width: 100%;
     height: 100%;
-    min-height: 550px;
+    aspect-ratio: 4 / 5;
     object-fit: cover;
     display: block;
 }
 
 .info-section {
-    flex: 1;
-    padding: 40px;
+    flex: 1 1 500px;
+    padding: 2rem;
 }
 
 .info-section h2 {
     margin: 0;
-    font-size: 72px;
+    font-size: clamp(2.5rem, 6vw, 5rem);
     line-height: .95;
 }
 
 .stars {
     color: var(--oregon-yellow);
-    font-size: 42px;
-    margin-top: 15px;
-    margin-bottom: 30px;
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    margin-top: .75rem;
+    margin-bottom: 2rem;
 }
 
 .field {
-    margin-bottom: 22px;
+    margin-bottom: 1.25rem;
 }
 
 .field strong {
     display: block;
     color: var(--oregon-yellow);
-    font-size: 24px;
-    margin-bottom: 6px;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
+    margin-bottom: 4px;
 }
 
 .field span {
-    font-size: 34px;
+    display: block;
+    font-size: clamp(1.25rem, 2vw, 2.5rem);
 }
 
 .card-footer {
     background: var(--oregon-green);
     text-align: center;
-    padding: 15px;
-    font-size: 22px;
-    font-weight: 500;
+    padding: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.5rem);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 768px) {
 
-    .card-main {
+    .controls {
         flex-direction: column;
     }
 
-    .photo-section,
-    .info-section {
+    .controls select,
+    .controls input,
+    #downloadCardBtn {
         width: 100%;
     }
 
-    .info-section h2 {
-        font-size: 42px;
-    }
-
-    .field span {
-        font-size: 24px;
+    .info-section {
+        padding: 1.5rem;
     }
 }
 
@@ -180,6 +180,13 @@ title: Adopt a Recruit
                 type="text"
                 id="usernameInput"
                 placeholder="Enter your Discord username">
+        </div>
+
+        <div class="controls-group">
+            <label>&nbsp;</label>
+            <button id="downloadCardBtn">
+                📥 Download Card
+            </button>
         </div>
 
     </div>
@@ -281,31 +288,62 @@ recruitSelect.addEventListener('change', () => {
 
     if (!recruit) return;
 
-    document.getElementById('playerName')
-        .textContent = recruit.name;
+    document.getElementById('playerName').textContent =
+        recruit.name;
 
-    document.getElementById('playerPosition')
-        .textContent = recruit.position;
+    document.getElementById('playerPosition').textContent =
+        recruit.position;
 
-    document.getElementById('playerSchool')
-        .textContent = recruit.highSchool;
+    document.getElementById('playerSchool').textContent =
+        recruit.highSchool;
 
-    document.getElementById('playerLocation')
-        .textContent = recruit.location;
+    document.getElementById('playerLocation').textContent =
+        recruit.location;
 
-    document.getElementById('playerImage')
-        .src = recruit.image;
+    document.getElementById('playerImage').src =
+        recruit.image;
 
-    document.getElementById('playerStars')
-        .textContent = "★".repeat(recruit.stars);
+    document.getElementById('playerStars').textContent =
+        '★'.repeat(recruit.stars);
 
 });
 
 usernameInput.addEventListener('input', () => {
 
-    document.getElementById('playerOwner')
-        .textContent =
-        usernameInput.value || "Your Username";
+    document.getElementById('playerOwner').textContent =
+        usernameInput.value || 'Your Username';
+
+});
+
+document
+.getElementById('downloadCardBtn')
+.addEventListener('click', () => {
+
+    html2canvas(document.getElementById('card'), {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: null
+    })
+    .then(canvas => {
+
+        const recruitName =
+            document.getElementById('playerName')
+            .textContent
+            .replace(/\s+/g, '-')
+            .toLowerCase();
+
+        const link =
+            document.createElement('a');
+
+        link.download =
+            `${recruitName}-adopt-a-recruit.png`;
+
+        link.href =
+            canvas.toDataURL('image/png');
+
+        link.click();
+
+    });
 
 });
 
