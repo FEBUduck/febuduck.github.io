@@ -352,12 +352,12 @@ document
       }
 
       const file = new File(
-        [blob],
-        `${recruitName}-adopt-a-recruit.png`,
-        {
-          type: 'image/png'
-        }
-      );
+  [blob],
+  recruitName + '-adopt-a-recruit.png',
+  {
+    type: 'image/png'
+  }
+);
 
       // iPhone / iPad
       if (
