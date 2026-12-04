@@ -231,7 +231,7 @@ document.getElementById('recruitSelect');
 const usernameInput =
 document.getElementById('usernameInput');
 
-fetch('{{ "/data/recruits.json" | relative_url }}')
+fetch('{{ "/assets/data/recruits.json" | relative_url }}')
 .then(response => response.json())
 .then(data => {
 
