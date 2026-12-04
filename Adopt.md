@@ -207,8 +207,9 @@ title: Adopt a Recruit
             <div class="photo-section">
                 <img
                     id="playerImage"
-                    src="https://placehold.co/600x800/222222/ffffff?text=Recruit+Photo"
-                    alt="Recruit Photo">
+  crossorigin="anonymous"
+  src="https://placehold.co/600x800/222222/ffffff?text=Recruit+Photo"
+  alt="Recruit Photo">
             </div>
 
             <div class="info-section">
@@ -267,56 +268,56 @@ fetch('{{ "/assets/data/recruits.json" | relative_url }}')
 .then(response => response.json())
 .then(data => {
 
-    recruits = data;
+  recruits = data;
 
-    data.forEach((recruit, index) => {
+  data.forEach((recruit, index) => {
 
-        const option =
-        document.createElement('option');
+    const option =
+    document.createElement('option');
 
-        option.value = index;
-        option.textContent = recruit.name;
+    option.value = index;
+    option.textContent = recruit.name;
 
-        recruitSelect.appendChild(option);
+    recruitSelect.appendChild(option);
 
-    });
+  });
 
 })
 .catch(error => {
-    console.error('Error loading recruits:', error);
+  console.error('Error loading recruits:', error);
 });
 
 recruitSelect.addEventListener('change', () => {
 
-    const recruit =
-    recruits[recruitSelect.value];
+  const recruit =
+  recruits[recruitSelect.value];
 
-    if (!recruit) return;
+  if (!recruit) return;
 
-    document.getElementById('playerName').textContent =
-        recruit.name;
+  document.getElementById('playerName').textContent =
+  recruit.name;
 
-    document.getElementById('playerPosition').textContent =
-        recruit.position;
+  document.getElementById('playerPosition').textContent =
+  recruit.position;
 
-    document.getElementById('playerSchool').textContent =
-        recruit.highSchool;
+  document.getElementById('playerSchool').textContent =
+  recruit.highSchool;
 
-    document.getElementById('playerLocation').textContent =
-        recruit.location;
+  document.getElementById('playerLocation').textContent =
+  recruit.location;
 
-    document.getElementById('playerImage').src =
-        recruit.image;
+  document.getElementById('playerImage').src =
+  recruit.image;
 
-    document.getElementById('playerStars').textContent =
-        '★'.repeat(recruit.stars);
+  document.getElementById('playerStars').textContent =
+  '★'.repeat(recruit.stars);
 
 });
 
 usernameInput.addEventListener('input', () => {
 
-    document.getElementById('playerOwner').textContent =
-        usernameInput.value || 'Your Username';
+  document.getElementById('playerOwner').textContent =
+  usernameInput.value || 'Your Username';
 
 });
 
@@ -324,44 +325,91 @@ document
 .getElementById('downloadCardBtn')
 .addEventListener('click', async () => {
 
+  try {
+
     const canvas = await html2canvas(
-        document.getElementById('card'),
-        {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: null
-        }
+      document.getElementById('card'),
+      {
+        scale: Math.min(window.devicePixelRatio || 2, 2),
+        useCORS: true,
+        allowTaint: false,
+        backgroundColor: '#0A0A0A',
+        logging: false
+      }
     );
 
-    const image = canvas.toDataURL('image/png');
+    const recruitName =
+      document.getElementById('playerName')
+      .textContent
+      .replace(/\s+/g, '-')
+      .toLowerCase();
 
-    const isIOS =
-        /iPad|iPhone|iPod/.test(navigator.userAgent);
+    canvas.toBlob(async (blob) => {
 
-    if (isIOS) {
+      if (!blob) {
+        alert('Unable to generate image.');
+        return;
+      }
 
-        window.open(image, '_blank');
+      const file = new File(
+        [blob],
+        `${recruitName}-adopt-a-recruit.png`,
+        {
+          type: 'image/png'
+        }
+      );
 
-    } else {
+      // iPhone / iPad
+      if (
+        navigator.share &&
+        navigator.canShare &&
+        navigator.canShare({ files: [file] })
+      ) {
+        try {
 
-        const recruitName =
-            document.getElementById('playerName')
-            .textContent
-            .replace(/\s+/g, '-')
-            .toLowerCase();
+          await navigator.share({
+            files: [file],
+            title: 'FEBU Adopt-A-Recruit Card'
+          });
 
-        const link =
-            document.createElement('a');
+          return;
 
-       link.download = `${recruitName}-adopt-a-recruit.png`;
+        } catch (err) {
 
-        link.href = image;
+          console.log('Share cancelled');
 
-        link.click();
-    }
+        }
+      }
 
+      // Desktop / Android fallback
+      const url =
+      URL.createObjectURL(blob);
 
-    
+      const link =
+      document.createElement('a');
+
+      link.href = url;
+      link.download = file.name;
+
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      setTimeout(() => {
+        URL.revokeObjectURL(url);
+      }, 1000);
+
+    }, 'image/png');
+
+  } catch (error) {
+
+    console.error(error);
+
+    alert(
+      'Unable to generate image. Check that recruit images allow cross-origin access.'
+    );
+
+  }
 
 });
 
