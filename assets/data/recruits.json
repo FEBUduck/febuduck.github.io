@@ -1,0 +1,250 @@
+[
+  {
+    "name": "Rashad Streets",
+    "position": "Edge",
+    "stars": 5,
+    "highSchool": "Millbrook",
+    "location": "Raleigh, NC",
+    "image": "/assets/images/recruits/rashad-streets.png"
+  },
+  {
+    "name": "Dakota Guerrant",
+    "position": "WR",
+    "stars": 4,
+    "highSchool": "Harper Woods",
+    "location": "Harper Woods, MI",
+    "image": "/assets/images/recruits/dakota-guerrant.png"
+  },
+  {
+    "name": "Tae Walden Jr.",
+    "position": "CB",
+    "stars": 4,
+    "highSchool": "Collierville",
+    "location": "Collierville, TN",
+    "image": "/assets/images/recruits/tae-walden-jr.png"
+  },
+  {
+    "name": "Will Mencl",
+    "position": "QB",
+    "stars": 4,
+    "highSchool": "Chandler",
+    "location": "Chandler, AZ",
+    "image": "/assets/images/recruits/will-mencl.png"
+  },
+  {
+    "name": "Cameron Pritchett",
+    "position": "Edge",
+    "stars": 4,
+    "highSchool": "Thompson",
+    "location": "Alabaster, AL",
+    "image": "/assets/images/recruits/cameron-pritchett.png"
+  },
+  {
+    "name": "Semai Stanford",
+    "position": "S",
+    "stars": 4,
+    "highSchool": "Broken Arrow",
+    "location": "Broken Arrow, OK",
+    "image": "/assets/images/recruits/semai-stanford.png"
+  },
+  {
+    "name": "Xavier Sabb",
+    "position": "ATH",
+    "stars": 4,
+    "highSchool": "Glassboro",
+    "location": "Glassboro, NJ",
+    "image": "/assets/images/recruits/xavier-sabb.png"
+  },
+  {
+    "name": "CaDarius McMiller",
+    "position": "RB",
+    "stars": 4,
+    "highSchool": "Tyler",
+    "location": "Tyler, TX",
+    "image": "/assets/images/recruits/cadarius-mcmiller.png"
+  },
+  {
+    "name": "Brayton Feister",
+    "position": "ATH",
+    "stars": 4,
+    "highSchool": "Massillon Washington",
+    "location": "Massillon, OH",
+    "image": "/assets/images/recruits/brayton-feister.png"
+  },
+  {
+    "name": "Avery Michael",
+    "position": "OT",
+    "stars": 4,
+    "highSchool": "Turlock",
+    "location": "Turlock, CA",
+    "image": "/assets/images/recruits/avery-michael.png"
+  },
+  {
+    "name": "Zane Rowe",
+    "position": "DL",
+    "stars": 4,
+    "highSchool": "Denton Guyer",
+    "location": "Denton, TX",
+    "image": "/assets/images/recruits/zane-rowe.png"
+  },
+  {
+    "name": "Toa Stalele",
+    "position": "LB",
+    "stars": 4,
+    "highSchool": "Mililani",
+    "location": "Mililani, HI",
+    "image": "/assets/images/recruits/toa-stalele.png"
+  },
+  {
+    "name": "Hayden Stepp",
+    "position": "CB",
+    "stars": 4,
+    "highSchool": "Bishop Gorman",
+    "location": "Las Vegas, NV",
+    "image": "/assets/images/recruits/hayden-stepp.png"
+  },
+  {
+    "name": "Josh Christensen",
+    "position": "Edge",
+    "stars": 4,
+    "highSchool": "Lake Oswego",
+    "location": "Lake Oswego, OR",
+    "image": "/assets/images/recruits/josh-christensen.png"
+  },
+  {
+    "name": "Cameron Wagner",
+    "position": "OT",
+    "stars": 4,
+    "highSchool": "St. Joseph-Ogden",
+    "location": "St. Joseph, IL",
+    "image": "/assets/images/recruits/cameron-wagner.png"
+  },
+  {
+    "name": "Gus Corsair",
+    "position": "IOL",
+    "stars": 4,
+    "highSchool": "Hays",
+    "location": "Hays, KS",
+    "image": "/assets/images/recruits/gus-corsair.png"
+  },
+  {
+    "name": "Malakai Taufou",
+    "position": "S",
+    "stars": 3,
+    "highSchool": "Junipero Serra",
+    "location": "San Mateo, CA",
+    "image": "/assets/images/recruits/malakai-taufou.png"
+  },
+  {
+    "name": "Javian Jones-Priest",
+    "position": "RB",
+    "stars": 3,
+    "highSchool": "Arlington Martin",
+    "location": "Arlington, TX",
+    "image": "/assets/images/recruits/javian-jones-priest.png"
+  },
+  {
+    "name": "Brandon Lockley",
+    "position": "LB",
+    "stars": 3,
+    "highSchool": "St. Joseph's Prep",
+    "location": "Philadelphia, PA",
+    "image": "/assets/images/recruits/brandon-lockley.png"
+  },
+  {
+    "name": "Josiah Molden",
+    "position": "CB",
+    "stars": 3,
+    "highSchool": "West Linn",
+    "location": "West Linn, OR",
+    "image": "/assets/images/recruits/josiah-molden.png"
+  },
+  {
+    "name": "Anthony Cartwright III",
+    "position": "ATH",
+    "stars": 3,
+    "highSchool": "Detroit Country Day",
+    "location": "Franklin, MI",
+    "image": "/assets/images/recruits/anthony-cartwright-iii.png"
+  },
+  {
+    "name": "Achilles Reyna",
+    "position": "DL",
+    "stars": 3,
+    "highSchool": "Rainier Beach",
+    "location": "Seattle, WA",
+    "image": "/assets/images/recruits/achilles-reyna.png"
+  },
+  {
+    "name": "Malachi Garlington",
+    "position": "WR",
+    "stars": 3,
+    "highSchool": "Adrienne C. Nelson",
+    "location": "Happy Valley, OR",
+    "image": "/assets/images/recruits/malachi-garlington.png"
+  },
+  {
+    "name": "Lex Mailangi",
+    "position": "IOL",
+    "stars": 3,
+    "highSchool": "Mater Dei",
+    "location": "Santa Ana, CA",
+    "image": "/assets/images/recruits/lex-mailangi.png"
+  },
+  {
+    "name": "Sam Ngata",
+    "position": "LB",
+    "stars": 3,
+    "highSchool": "Olympus",
+    "location": "Salt Lake City, UT",
+    "image": "/assets/images/recruits/sam-ngata.png"
+  },
+  {
+    "name": "Wesley Armstrong",
+    "position": "TE",
+    "stars": 3,
+    "highSchool": "Rainier Beach",
+    "location": "Seattle, WA",
+    "image": "/assets/images/recruits/wesley-armstrong.png"
+  },
+  {
+    "name": "George VanSandt",
+    "position": "TE",
+    "stars": 3,
+    "highSchool": "Portland Central Catholic",
+    "location": "Portland, OR",
+    "image": "/assets/images/recruits/george-vansandt.png"
+  },
+  {
+    "name": "Daniel Watkins",
+    "position": "LB",
+    "stars": 3,
+    "highSchool": "Coph-Jl-Lincoln C.C.",
+    "location": "Wesson, MS",
+    "image": "/assets/images/recruits/daniel-watkins.png"
+  },
+  {
+    "name": "Sean Chopoff",
+    "position": "TE",
+    "stars": 3,
+    "highSchool": "College of San Mateo",
+    "location": "San Mateo, CA",
+    "image": "/assets/images/recruits/sean-chopoff.png"
+  },
+  {
+    "name": "Relando Jefferson IV",
+    "position": "WR",
+    "stars": 3,
+    "highSchool": "Central East",
+    "location": "Fresno, CA",
+    "image": "/assets/images/recruits/relando-jefferson-iv.png"
+  },
+  {
+    "name": "Amanaki Henoa",
+    "position": "DL",
+    "stars": 3,
+    "highSchool": "Layton Christian Academy",
+    "location": "Layton, UT",
+    "image": "/assets/images/recruits/amanaki-henoa.png"
+  }
+]
