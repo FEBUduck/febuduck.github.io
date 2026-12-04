@@ -141,6 +141,25 @@ title: Adopt a Recruit
     font-size: clamp(1rem, 1.5vw, 1.5rem);
 }
 
+    .export-mode {
+ width: 900px !important;
+ height: 500px !important;
+ max-width: none !important;
+}
+
+.export-mode .card-main {
+ height: 380px;
+}
+
+.export-mode .photo-section {
+ width: 40%;
+ min-width: 40%;
+}
+
+.export-mode .info-section {
+ width: 60%;
+}
+
 @media (max-width: 768px) {
 
     .controls {
@@ -247,7 +266,7 @@ title: Adopt a Recruit
         </div>
 
         <div class="card-footer">
-            #FEBU • #GoDucks
+            FEBUDucks.com • #GoDucks
         </div>
 
     </div>
@@ -327,16 +346,25 @@ document
 
   try {
 
-    const canvas = await html2canvas(
-      document.getElementById('card'),
-      {
-        scale: Math.min(window.devicePixelRatio || 2, 2),
-        useCORS: true,
-        allowTaint: false,
-        backgroundColor: '#0A0A0A',
-        logging: false
-      }
-    );
+    const card =
+document.getElementById('card');
+
+card.classList.add('export-mode');
+
+const canvas = await html2canvas(
+ card,
+ {
+ width: 900,
+ height: 500,
+ scale: 2,
+ useCORS: true,
+ allowTaint: false,
+ backgroundColor: '#0A0A0A',
+ logging: false
+ }
+);
+
+card.classList.remove('export-mode');
 
     const recruitName =
       document.getElementById('playerName')
