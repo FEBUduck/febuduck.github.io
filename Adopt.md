@@ -322,14 +322,27 @@ usernameInput.addEventListener('input', () => {
 
 document
 .getElementById('downloadCardBtn')
-.addEventListener('click', () => {
+.addEventListener('click', async () => {
 
-    html2canvas(document.getElementById('card'), {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: null
-    })
-    .then(canvas => {
+    const canvas = await html2canvas(
+        document.getElementById('card'),
+        {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: null
+        }
+    );
+
+    const image = canvas.toDataURL('image/png');
+
+    const isIOS =
+        /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+    if (isIOS) {
+
+        window.open(image, '_blank');
+
+    } else {
 
         const recruitName =
             document.getElementById('playerName')
@@ -340,15 +353,15 @@ document
         const link =
             document.createElement('a');
 
-        link.download =
-            `${recruitName}-adopt-a-recruit.png`;
+       link.download = `${recruitName}-adopt-a-recruit.png`;
 
-        link.href =
-            canvas.toDataURL('image/png');
+        link.href = image;
 
         link.click();
+    }
 
-    });
+
+    
 
 });
 
