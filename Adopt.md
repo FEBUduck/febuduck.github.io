@@ -148,7 +148,7 @@ title: Adopt a Recruit
 }
 
 .export-mode .card-main {
- height: 380px;
+ height: 360px;
 }
 
 .export-mode .photo-section {
@@ -351,21 +351,33 @@ document.getElementById('card');
 
 card.classList.add('export-mode');
 
-const canvas = await html2canvas(
- card,
- {
- width: 900,
- height: 500,
- scale: 2,
- useCORS: true,
- allowTaint: false,
- backgroundColor: '#0A0A0A',
- logging: false
- }
-);
+const card =
+document.getElementById('card');
 
-card.classList.remove('export-mode');
+card.classList.add('export-mode');
 
+let canvas;
+
+try {
+
+  canvas = await html2canvas(
+    card,
+    {
+      width: 900,
+      height: 500,
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: '#0A0A0A',
+      logging: false
+    }
+  );
+
+} finally {
+
+  card.classList.remove('export-mode');
+
+}
     const recruitName =
       document.getElementById('playerName')
       .textContent
