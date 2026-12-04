@@ -347,42 +347,38 @@ document
   try {
 
     const card =
-document.getElementById('card');
+    document.getElementById('card');
 
-card.classList.add('export-mode');
+    card.classList.add('export-mode');
 
-const card =
-document.getElementById('card');
+    let canvas;
 
-card.classList.add('export-mode');
+    try {
 
-let canvas;
+      canvas = await html2canvas(
+        card,
+        {
+          width: 900,
+          height: 500,
+          scale: 2,
+          useCORS: true,
+          allowTaint: false,
+          backgroundColor: '#0A0A0A',
+          logging: false
+        }
+      );
 
-try {
+    } finally {
 
-  canvas = await html2canvas(
-    card,
-    {
-      width: 900,
-      height: 500,
-      scale: 2,
-      useCORS: true,
-      allowTaint: false,
-      backgroundColor: '#0A0A0A',
-      logging: false
+      card.classList.remove('export-mode');
+
     }
-  );
 
-} finally {
-
-  card.classList.remove('export-mode');
-
-}
     const recruitName =
-      document.getElementById('playerName')
-      .textContent
-      .replace(/\s+/g, '-')
-      .toLowerCase();
+    document.getElementById('playerName')
+    .textContent
+    .replace(/\s+/g, '-')
+    .toLowerCase();
 
     canvas.toBlob(async (blob) => {
 
@@ -392,12 +388,12 @@ try {
       }
 
       const file = new File(
-  [blob],
-  recruitName + '-adopt-a-recruit.png',
-  {
-    type: 'image/png'
-  }
-);
+        [blob],
+        recruitName + '-adopt-a-recruit.png',
+        {
+          type: 'image/png'
+        }
+      );
 
       // iPhone / iPad
       if (
@@ -405,6 +401,7 @@ try {
         navigator.canShare &&
         navigator.canShare({ files: [file] })
       ) {
+
         try {
 
           await navigator.share({
@@ -419,6 +416,7 @@ try {
           console.log('Share cancelled');
 
         }
+
       }
 
       // Desktop / Android fallback
