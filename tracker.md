@@ -151,14 +151,46 @@ title: Roster Tracker
     font-size: 1.5rem;
 }
 
+    .entry-image {
+    width: 180px;
+    height: 140px;
+    object-fit: cover;
+    object-position: center top;
+}
+
 @media (max-width: 768px) {
 
     .entry {
-        grid-template-columns: 1fr;
+        grid-template-columns: 110px 1fr;
+        grid-template-areas:
+            "image info"
+            "status status";
+        gap: 0;
+    }
+
+  .entry-image {
+ grid-area: image;
+ width: 110px;
+ height: 110px;
+ object-fit: cover;
+ object-position: center top;
+}
+
+
+    .entry-main {
+        grid-area: info;
+        padding: 12px;
     }
 
     .entry-status {
+        grid-area: status;
         text-align: left;
+        padding: 10px 12px;
+        border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    .entry-name {
+        font-size: 1.25rem;
     }
 }
 
@@ -344,7 +376,7 @@ function renderFeed() {
         card.className = 'entry';
 
         card.innerHTML = `
-            <img src="${player.image}">
+    <img class="entry-image" src="${player.image}">
 
             <div class="entry-main">
 
