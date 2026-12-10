@@ -74,9 +74,10 @@ title: Roster Tracker
 }
 
 .entry img {
-    width: 100%;
+    width: 180px;
     height: 140px;
     object-fit: cover;
+    object-position: center top;
 }
 
 .entry-main {
@@ -116,19 +117,25 @@ title: Roster Tracker
 }
 
 .modal-content {
-    max-width: 900px;
+    width: min(95vw, 1000px);
+    max-height: 90vh;
     margin: auto;
     background: #111;
     color: white;
     border-radius: 10px;
-    overflow: hidden;
+    overflow-y: auto;
 }
 
 .modal-content img {
-    width: 100%;
     display: block;
+    max-width: 100%;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
 }
-
+    
 .modal-body {
     padding: 1.5rem;
 }
