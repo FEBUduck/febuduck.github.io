@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Roster Tracker
-description: Track Oregon transfer portal entries, additions, NFL Draft declarations, and roster movement.
+share-description: Track Oregon transfer portal entries, additions, NFL Draft declarations, and roster movement.
 ---
 
 <style>
