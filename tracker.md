@@ -139,7 +139,12 @@ title: Roster Tracker
 .modal-body {
     padding: 1.5rem;
 }
-
+    
+#modalMeta {
+    color: #ccc;
+    margin-bottom: 1rem;
+}
+    
 .close-modal {
     float: right;
     cursor: pointer;
@@ -219,6 +224,7 @@ title: Roster Tracker
             <span class="close-modal">&times;</span>
 
             <h2 id="modalName"></h2>
+<div id="modalMeta"></div>
 
             <img id="modalImage">
 
@@ -262,6 +268,28 @@ title: Roster Tracker
 let trackerData = [];
 let currentFilter = 'all';
 
+    function formatType(type) {
+
+    const labels = {
+        'portal-in': 'Portal Addition',
+        'portal-out': 'Portal Departure',
+        'nfl-draft': 'NFL Draft Declaration',
+        'graduated': 'Graduated'
+    };
+
+    return labels[type] || type;
+}
+
+function formatDate(dateString) {
+
+    return new Date(dateString)
+        .toLocaleDateString('en-US', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+        });
+}
+    
 const feed =
 document.getElementById('trackerFeed');
 
@@ -320,26 +348,30 @@ function renderFeed() {
 
             <div class="entry-main">
 
-                <div class="entry-name">
-                    ${player.name}
-                </div>
+    <div class="entry-name">
+        ${player.name}
+    </div>
 
-                <div class="entry-meta">
-                    ${player.position} •
-                    ${player.yearsRemaining} Years Remaining
-                </div>
+    <div class="entry-meta">
+        ${player.position} •
+        ${player.yearsRemaining} Years Remaining
+    </div>
 
-            </div>
+    <div class="entry-meta" style="margin-top:8px;">
+        ${player.from} → ${player.to}
+    </div>
+
+</div>
 
             <div class="entry-status">
 
-                <div class="status-tag">
-                    ${player.type}
-                </div>
+               <div class="status-tag">
+    ${formatType(player.type)}
+</div>
 
-                <div>
-                    ${player.date}
-                </div>
+<div>
+    ${formatDate(player.date)}
+</div>
 
             </div>
         `;
@@ -377,6 +409,10 @@ function openModal(player) {
     document.getElementById('modalName')
         .textContent = player.name;
 
+    document.getElementById('modalMeta')
+    .textContent =
+    `${player.position} • ${player.yearsRemaining} Years Remaining`;
+
     document.getElementById('modalImage')
         .src = player.image;
 
@@ -387,8 +423,8 @@ function openModal(player) {
         .textContent =
         player.yearsRemaining;
 
-    document.getElementById('modalDate')
-        .textContent = player.date;
+  document.getElementById('modalDate')
+    .textContent = formatDate(player.date);
 
     document.getElementById('modalFrom')
         .textContent = player.from;
