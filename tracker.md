@@ -204,23 +204,26 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         <h1>Oregon Roster Tracker</h1>
 
         <div class="summary">
+ <div class="summary-card">
+ Incoming:
+ <span id="incomingCount">0</span>
+ </div>
 
-            <div class="summary-card">
-                Incoming:
-                <span id="incomingCount">0</span>
-            </div>
+ <div class="summary-card">
+ Outgoing:
+ <span id="outgoingCount">0</span>
+ </div>
 
-            <div class="summary-card">
-                Outgoing:
-                <span id="outgoingCount">0</span>
-            </div>
+ <div class="summary-card">
+ NFL:
+ <span id="nflCount">0</span>
+ </div>
 
-            <div class="summary-card">
-                NFL:
-                <span id="nflCount">0</span>
-            </div>
-
-        </div>
+ <div class="summary-card">
+ Graduated:
+ <span id="graduatedCount">0</span>
+ </div>
+</div>
 
     </div>
 
@@ -241,6 +244,10 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         <button class="filter-btn" data-filter="nfl-draft">
             NFL Draft
         </button>
+
+<button class="filter-btn" data-filter="graduated">
+ Graduated
+</button>
 
     </div>
 
@@ -354,6 +361,11 @@ function updateSummary() {
         .textContent =
         trackerData.filter(x =>
             x.type === 'nfl-draft').length;
+
+    document.getElementById('graduatedCount')
+ .textContent =
+ trackerData.filter(x =>
+ x.type === 'graduated').length;
 }
 
 function renderFeed() {
