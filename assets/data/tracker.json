@@ -8,5 +8,15 @@
     "from": "Oregon",
     "to": "TBD",
     "image": "/assets/img/tracker/pugliano.webp"
-  }
+  },
+    {
+    "name": "Bear Alexander",
+    "position": "DL",
+    "yearsRemaining": 0,
+    "type": "graduated",
+    "date": "2026-12-09",
+    "from": "Oregon",
+    "to": "TBD",
+    "image": "/assets/img/tracker/bear.webp"
+  
 ]
