@@ -1,0 +1,680 @@
+[
+  {
+    "name": "A'Mauri Washington",
+    "number": 52,
+    "position": "DL",
+    "class": "SR"
+  },
+  {
+    "name": "A.J. Pugliano",
+    "number": 87,
+    "position": "TE",
+    "class": "JR"
+  },
+  {
+    "name": "Aaron Bidwell",
+    "number": 30,
+    "position": "WR",
+    "class": "SO"
+  },
+  {
+    "name": "Aaron Flowers",
+    "number": 21,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Aaron Scott Jr.",
+    "number": 14,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Aiden Lewey",
+    "number": 54,
+    "position": "OL",
+    "class": "FR"
+  },
+  {
+    "name": "Akili Smith Jr.",
+    "number": 11,
+    "position": "QB",
+    "class": "SO"
+  },
+  {
+    "name": "Andrew Olesh",
+    "number": 19,
+    "position": "TE",
+    "class": "SO"
+  },
+  {
+    "name": "Anthony Jones",
+    "number": 90,
+    "position": "DL",
+    "class": "FR"
+  },
+  {
+    "name": "Anthony Jones Jr.",
+    "number": 28,
+    "position": "DL",
+    "class": "FR"
+  },
+  {
+    "name": "Arlo Henderson",
+    "number": 29,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Auston Mims",
+    "number": 68,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Aydin Breland",
+    "number": 42,
+    "position": "DL",
+    "class": "JR"
+  },
+  {
+    "name": "Azel Banag",
+    "number": 16,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Bailey Ettridge",
+    "number": 39,
+    "position": "P",
+    "class": "SO"
+  },
+  {
+    "name": "Bear Alexander",
+    "number": 1,
+    "position": "DL",
+    "class": "SR"
+  },
+  {
+    "name": "Beau CressAllen",
+    "number": 67,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Bleu Dantzler",
+    "number": 27,
+    "position": "LB",
+    "class": "SO"
+  },
+  {
+    "name": "Brady Bidwell",
+    "number": 89,
+    "position": "WR",
+    "class": "JR"
+  },
+  {
+    "name": "Brandon Finney Jr.",
+    "number": 4,
+    "position": "DB",
+    "class": "SO"
+  },
+  {
+    "name": "Brandon Smith",
+    "number": 26,
+    "position": "RB",
+    "class": "FR"
+  },
+  {
+    "name": "Braxton Singleton",
+    "number": 37,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Brayden Platt",
+    "number": 23,
+    "position": "LB",
+    "class": "JR"
+  },
+  {
+    "name": "Braylon Hodge",
+    "number": 19,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "Brock Thomas",
+    "number": 12,
+    "position": "QB",
+    "class": "SR"
+  },
+  {
+    "name": "Brody Thomas",
+    "number": 35,
+    "position": "LB",
+    "class": "SO"
+  },
+  {
+    "name": "Bryce Boulton",
+    "number": 66,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Carl Williams IV",
+    "number": 15,
+    "position": "DB",
+    "class": "SR"
+  },
+  {
+    "name": "Cole Newton",
+    "number": 85,
+    "position": "TE",
+    "class": "FR"
+  },
+  {
+    "name": "Cole Thomas",
+    "number": 39,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "Cruz Rushing",
+    "number": 34,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "D'Antre Robinson",
+    "number": 0,
+    "position": "DL",
+    "class": "JR"
+  },
+  {
+    "name": "Da'Jaun Riggs",
+    "number": 21,
+    "position": "RB",
+    "class": "JR"
+  },
+  {
+    "name": "Dakorien Moore",
+    "number": 1,
+    "position": "WR",
+    "class": "SO"
+  },
+  {
+    "name": "Dante Moore",
+    "number": 5,
+    "position": "QB",
+    "class": "SR"
+  },
+  {
+    "name": "Dave Iuli",
+    "number": 74,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Davon Benjamin",
+    "number": 5,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Dayton Raiola",
+    "number": 81,
+    "position": "TE",
+    "class": "FR"
+  },
+  {
+    "name": "Demetri Manning",
+    "number": 50,
+    "position": "OL",
+    "class": "SO"
+  },
+  {
+    "name": "Derrick Brown Jr.",
+    "number": 91,
+    "position": "DL",
+    "class": "SR"
+  },
+  {
+    "name": "Devin Brooks",
+    "number": 53,
+    "position": "OL",
+    "class": "JR"
+  },
+  {
+    "name": "Devin Jackson",
+    "number": 22,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Devon Jackson",
+    "number": 9,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "Dierre Hill Jr.",
+    "number": 6,
+    "position": "RB",
+    "class": "SO"
+  },
+  {
+    "name": "Dillon Gresham",
+    "number": 80,
+    "position": "WR",
+    "class": "JR"
+  },
+  {
+    "name": "Dorian Brew",
+    "number": 18,
+    "position": "DB",
+    "class": "SO"
+  },
+  {
+    "name": "Douglas Utu",
+    "number": 55,
+    "position": "OL",
+    "class": "SO"
+  },
+  {
+    "name": "Dutch Horisk",
+    "number": 41,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "Dylan Raiola",
+    "number": 8,
+    "position": "QB",
+    "class": "JR"
+  },
+  {
+    "name": "Dylan Williams",
+    "number": 11,
+    "position": "LB",
+    "class": "JR"
+  },
+  {
+    "name": "Elijah Rushing",
+    "number": 47,
+    "position": "DL",
+    "class": "JR"
+  },
+  {
+    "name": "Evan Stewart",
+    "number": 7,
+    "position": "WR",
+    "class": "SR"
+  },
+  {
+    "name": "Fox Crader",
+    "number": 59,
+    "position": "OL",
+    "class": "JR"
+  },
+  {
+    "name": "Gage Hurych",
+    "number": 97,
+    "position": "PK",
+    "class": "JR"
+  },
+  {
+    "name": "Gatlin Bair",
+    "number": 13,
+    "position": "WR",
+    "class": "FR"
+  },
+  {
+    "name": "Gavin Nix",
+    "number": 13,
+    "position": "LB",
+    "class": "SO"
+  },
+  {
+    "name": "Gernorris Wilson",
+    "number": 78,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Hudson Coe",
+    "number": 45,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "Hudson Lewis",
+    "number": 83,
+    "position": "WR",
+    "class": "FR"
+  },
+  {
+    "name": "Hunter Vaughn",
+    "number": 24,
+    "position": "WR",
+    "class": "FR"
+  },
+  {
+    "name": "Iapani Laloulu",
+    "number": 72,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Ify Obidegwu",
+    "number": 7,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Immanuel Iheanacho",
+    "number": 79,
+    "position": "OL",
+    "class": "FR"
+  },
+  {
+    "name": "Iverson Hooks",
+    "number": 2,
+    "position": "WR",
+    "class": "SR"
+  },
+  {
+    "name": "Jack Nicoli",
+    "number": 49,
+    "position": "P",
+    "class": "FR"
+  },
+  {
+    "name": "Jack Ressler",
+    "number": 88,
+    "position": "WR",
+    "class": "JR"
+  },
+  {
+    "name": "Jalen Lott",
+    "number": 10,
+    "position": "WR",
+    "class": "FR"
+  },
+  {
+    "name": "Jamari Johnson",
+    "number": 9,
+    "position": "TE",
+    "class": "SR"
+  },
+  {
+    "name": "Jeremiah McClellan",
+    "number": 3,
+    "position": "WR",
+    "class": "JR"
+  },
+  {
+    "name": "Jerome Simmons",
+    "number": 99,
+    "position": "DL",
+    "class": "SR"
+  },
+  {
+    "name": "Jerry Mixon",
+    "number": 6,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "Jett Washington",
+    "number": 24,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Jordon Davison",
+    "number": 0,
+    "position": "RB",
+    "class": "SO"
+  },
+  {
+    "name": "Jovon McRae II",
+    "number": 84,
+    "position": "WR",
+    "class": "SO"
+  },
+  {
+    "name": "Kawika Rogers",
+    "number": 73,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Keaton Emmett",
+    "number": 35,
+    "position": "PK",
+    "class": "JR"
+  },
+  {
+    "name": "Kendre Harrison",
+    "number": 18,
+    "position": "TE",
+    "class": "FR"
+  },
+  {
+    "name": "Killian Sombe",
+    "number": 27,
+    "position": "RB",
+    "class": "FR"
+  },
+  {
+    "name": "Koi Perich",
+    "number": 3,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Koloi Keli",
+    "number": 70,
+    "position": "OL",
+    "class": "FR"
+  },
+  {
+    "name": "Markus Dixon",
+    "number": 17,
+    "position": "TE",
+    "class": "SR"
+  },
+  {
+    "name": "Matayo Uiagalelei",
+    "number": 10,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "Matthew Johnson",
+    "number": 55,
+    "position": "DL",
+    "class": "SO"
+  },
+  {
+    "name": "Messiah Hampton",
+    "number": 15,
+    "position": "WR",
+    "class": "FR"
+  },
+  {
+    "name": "Michael Bennett III",
+    "number": 75,
+    "position": "OL",
+    "class": "SR"
+  },
+  {
+    "name": "Michael Sbuttoni",
+    "number": 36,
+    "position": "P",
+    "class": "FR"
+  },
+  {
+    "name": "Na'eem Offord",
+    "number": 2,
+    "position": "DB",
+    "class": "SO"
+  },
+  {
+    "name": "Nasir Wyatt",
+    "number": 31,
+    "position": "LB",
+    "class": "SO"
+  },
+  {
+    "name": "Nathan McCoy II",
+    "number": 82,
+    "position": "WR",
+    "class": "SO"
+  },
+  {
+    "name": "Peyton Woodyard",
+    "number": 12,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Prince Tavizon",
+    "number": 51,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "RJ Todd",
+    "number": 71,
+    "position": "LS",
+    "class": "SR"
+  },
+  {
+    "name": "Rocco Graziano",
+    "number": 25,
+    "position": "PK",
+    "class": "SO"
+  },
+  {
+    "name": "Ryder Hayes",
+    "number": 14,
+    "position": "QB",
+    "class": "JR"
+  },
+  {
+    "name": "Simeon Price",
+    "number": 22,
+    "position": "RB",
+    "class": "SR"
+  },
+  {
+    "name": "Solomon Kroeker",
+    "number": 65,
+    "position": "OL",
+    "class": "FR"
+  },
+  {
+    "name": "TC Manumaleuna",
+    "number": 16,
+    "position": "QB",
+    "class": "FR"
+  },
+  {
+    "name": "Teitum Tuioti",
+    "number": 44,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "Thomas Donkerbrook",
+    "number": 64,
+    "position": "LS",
+    "class": "FR"
+  },
+  {
+    "name": "Tommy Tofi",
+    "number": 77,
+    "position": "OL",
+    "class": "FR"
+  },
+  {
+    "name": "Tony Cumberland",
+    "number": 32,
+    "position": "DL",
+    "class": "FR"
+  },
+  {
+    "name": "Tradarian Ball",
+    "number": 4,
+    "position": "RB",
+    "class": "FR"
+  },
+  {
+    "name": "Tre Watson",
+    "number": 17,
+    "position": "DB",
+    "class": "JR"
+  },
+  {
+    "name": "Trent Ferguson",
+    "number": 56,
+    "position": "OL",
+    "class": "JR"
+  },
+  {
+    "name": "Trey McNutt",
+    "number": 8,
+    "position": "DB",
+    "class": "SO"
+  },
+  {
+    "name": "Tristan Phillips",
+    "number": 25,
+    "position": "LB",
+    "class": "FR"
+  },
+  {
+    "name": "Will Straton",
+    "number": 38,
+    "position": "LB",
+    "class": "SR"
+  },
+  {
+    "name": "Xavier Barksdale",
+    "number": 30,
+    "position": "DB",
+    "class": "SR"
+  },
+  {
+    "name": "Xavier Lherisse",
+    "number": 20,
+    "position": "DB",
+    "class": "FR"
+  },
+  {
+    "name": "Zac Stascausky",
+    "number": 57,
+    "position": "OL",
+    "class": "SO"
+  },
+  {
+    "name": "Zach Grisham",
+    "number": 33,
+    "position": "DB",
+    "class": "SR"
+  },
+  {
+    "name": "Zander Quinn",
+    "number": 40,
+    "position": "RB",
+    "class": "SR"
+  },
+  {
+    "name": "Ziyare Addison",
+    "number": 58,
+    "position": "OL",
+    "class": "SO"
+  }
+]
