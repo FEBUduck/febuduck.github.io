@@ -1,6 +1,7 @@
 ---
 layout: page
 title: Adopt a Recruit
+share-description: Pick your favorite Oregon football recruit, create a personalized FEBU Adopt-A-Recruit card, and share your pick with the Ducks community!
 ---
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
