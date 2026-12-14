@@ -121,6 +121,12 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
     color: #666;
 }
  
+.deep-status {
+    color: #666;
+    font-size: .95rem;
+    margin: -.25rem 0 1rem;
+}
+ 
 .deep-panel {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -338,6 +344,8 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
         <button type="button" class="deep-tab" data-panel="st" aria-pressed="false">Special Teams</button>
         <span class="deep-count" id="deepCount" aria-live="polite">0 / 0 filled</span>
     </div>
+ 
+    <div class="deep-status" id="rosterStatus" aria-live="polite">Loading roster suggestions...</div>
  
     <div id="deepEditor"></div>
  
@@ -717,9 +725,17 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
  
                     holder.appendChild(list);
                 })));
+ 
+        document.getElementById('rosterStatus').textContent =
+            '✅ Roster loaded (' + players.length + ' players). Start typing a name to see suggestions.';
     })
-    .catch(() => {
+    .catch(error => {
+ 
         // No roster file: free-text entry only
+        console.warn('Could not load roster.json:', error);
+ 
+        document.getElementById('rosterStatus').textContent =
+            '⚠️ Roster suggestions are unavailable right now. You can still type any name.';
     });
  
 /* ---------- Export ---------- */
