@@ -341,7 +341,7 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
  
     <div id="deepEditor"></div>
  
-    <datalist id="rosterNames"></datalist>
+    <div id="rosterLists" hidden></div>
  
     <h2>Preview</h2>
  
@@ -395,6 +395,19 @@ const SECTIONS = [
         ]
     }
 ];
+ 
+// Which roster.json position groups each spot suggests (ESPN uses DL / LB / DB / PK).
+// Suggestions only: any name can still be typed in.
+const POS_GROUPS = {
+    wrx: ['WR'], wrs: ['WR'], wrz: ['WR'], te: ['TE'],
+    lt: ['OL'], lg: ['OL'], c: ['OL'], rg: ['OL'], rt: ['OL'],
+    qb: ['QB'], rb: ['RB'],
+    edl: ['DL', 'LB'], dt1: ['DL'], dt2: ['DL'], edr: ['DL', 'LB'],
+    lb1: ['LB'], lb2: ['LB'],
+    cbl: ['DB'], cbr: ['DB'], nb: ['DB'], fs: ['DB'], ss: ['DB'],
+    k: ['PK'], p: ['P'], ls: ['LS'],
+    ret: ['WR', 'RB', 'DB']
+};
  
 const STORAGE_KEY = 'febuTwoDeep';
  
@@ -523,7 +536,7 @@ function buildEditor() {
                     input.type = 'text';
                     input.maxLength = 30;
                     input.placeholder = n === 1 ? 'Starter' : 'Backup';
-                    input.setAttribute('list', 'rosterNames');
+                    input.setAttribute('list', 'roster-' + pos.k);
                     input.setAttribute('aria-label', pos.l + (n === 1 ? ' starter' : ' backup'));
                     input.autocomplete = 'off';
  
@@ -652,8 +665,10 @@ resetBtn.addEventListener('click', () => {
  
 /* ---------- Optional roster suggestions ---------- */
  
-// If /assets/data/roster.json exists, its names appear as autocomplete suggestions.
-// Accepts ["Name", ...] or [{ "name": "Name", ... }, ...]. Typing any name still works.
+// If /assets/data/roster.json exists, its players appear as autocomplete suggestions,
+// filtered by position group for each spot (see POS_GROUPS).
+// Format: [{ "name": "Dante Moore", "number": 5, "position": "QB", "class": "SR" }, ...]
+// Typing any name still works, and a plain ["Name", ...] list is also accepted.
 fetch('{{ "/assets/data/roster.json" | relative_url }}')
     .then(res => {
  
@@ -663,19 +678,45 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
     })
     .then(data => {
  
-        const names = Array.from(new Set(
-            data
-                .map(item => typeof item === 'string' ? item : item && item.name)
-                .filter(Boolean)
-        )).sort();
+        const players = data
+            .map(item => typeof item === 'string' ? { name: item } : item)
+            .filter(p => p && p.name)
+            .sort((a, b) => a.name.localeCompare(b.name));
  
-        const list = document.getElementById('rosterNames');
+        const holder = document.getElementById('rosterLists');
  
-        names.forEach(name => {
-            const option = document.createElement('option');
-            option.value = name;
-            list.appendChild(option);
-        });
+        SECTIONS.forEach(section =>
+            section.rows.forEach(row =>
+                row.forEach(pos => {
+ 
+                    const groups = POS_GROUPS[pos.k];
+ 
+                    const list = document.createElement('datalist');
+ 
+                    list.id = 'roster-' + pos.k;
+ 
+                    players
+                        // Entries with no position info show up everywhere
+                        .filter(p => !p.position || !groups || groups.includes(p.position))
+                        .forEach(p => {
+ 
+                            const option = document.createElement('option');
+ 
+                            option.value = p.name;
+ 
+                            const bits = [];
+ 
+                            if (p.number !== undefined && p.number !== null) bits.push('#' + p.number);
+                            if (p.position) bits.push(p.position);
+                            if (p.class) bits.push(p.class);
+ 
+                            if (bits.length) option.label = bits.join(' • ');
+ 
+                            list.appendChild(option);
+                        });
+ 
+                    holder.appendChild(list);
+                })));
     })
     .catch(() => {
         // No roster file: free-text entry only
