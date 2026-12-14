@@ -5,6 +5,7 @@ share-description: Pick your favorite Oregon football recruit, create a personal
 ---
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
@@ -17,32 +18,34 @@ share-description: Pick your favorite Oregon football recruit, create a personal
     --dark-bg: #0A0A0A;
 }
 
-.container {
+/* ---------- Layout ---------- */
+
+.febu-container {
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
     font-family: 'Oswald', sans-serif;
 }
 
-.controls {
+.febu-controls {
     display: flex;
     flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 2rem;
 }
 
-.controls-group {
+.febu-controls-group {
     display: flex;
     flex-direction: column;
 }
 
-.controls label {
+.febu-controls label {
     font-weight: 700;
     margin-bottom: 6px;
 }
 
-.controls select,
-.controls input {
+.febu-controls select,
+.febu-controls input {
     padding: 12px;
     font-size: 1rem;
     min-width: 250px;
@@ -61,219 +64,220 @@ share-description: Pick your favorite Oregon football recruit, create a personal
     transition: 0.2s;
 }
 
-#downloadCardBtn:hover {
+#downloadCardBtn:hover:not(:disabled) {
     filter: brightness(115%);
 }
 
-#card {
+#downloadCardBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ---------- Card ---------- */
+
+.febu-card {
     width: 100%;
     background: var(--dark-bg);
     color: white;
     border: 4px solid var(--oregon-green);
     overflow: hidden;
     border-radius: 10px;
+    font-family: 'Oswald', sans-serif;
 }
 
-.card-header {
+.febu-card .card-header {
     background: var(--oregon-green);
     padding: 1.25rem 2rem;
     font-size: clamp(2rem, 4vw, 3.5rem);
     font-weight: 700;
 }
 
-.card-main {
+.febu-card .card-main {
     display: flex;
     flex-direction: row;
     align-items: stretch;
 }
 
-.photo-section {
-    width: 35%;
+/* Fix #1: widths now agree (40 / 60), matching export mode */
+.febu-card .photo-section {
+    width: 40%;
     min-width: 40%;
-    background: #222;
+    flex-shrink: 0;
+    min-height: 320px;
+    background-color: #222;
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
 }
 
-.photo-section img {
- width: 100%;
- height: 100%;
- object-fit: cover;
- object-position: center top;
- display: block;
-}
-
-.info-section {
-    width: 65%;
+.febu-card .info-section {
+    width: 60%;
     padding: 2rem;
 }
 
-.info-section h2 {
+.febu-card .info-section h2 {
     margin: 0;
     font-size: clamp(2.5rem, 6vw, 5rem);
     line-height: .95;
+    color: white;
 }
 
-.stars {
+.febu-card .stars {
     color: var(--oregon-yellow);
     font-size: clamp(1.8rem, 3vw, 3rem);
     margin-top: .75rem;
     margin-bottom: 2rem;
 }
 
-.field {
+.febu-card .field {
     margin-bottom: 1.25rem;
 }
 
-.field strong {
+.febu-card .field strong {
     display: block;
     color: var(--oregon-yellow);
     font-size: clamp(1rem, 1.5vw, 1.5rem);
     margin-bottom: 4px;
 }
 
-.field span {
+.febu-card .field span {
     display: block;
     font-size: clamp(1.25rem, 2vw, 2.5rem);
 }
 
-.card-footer {
+.febu-card .card-footer {
     background: var(--oregon-green);
     text-align: center;
     padding: 1rem;
     font-size: clamp(1rem, 1.5vw, 1.5rem);
 }
 
-.export-mode {
- width: 1200px !important;
- height: 675px !important;
- max-width: none !important;
+/* ---------- Export mode (applied only to an offscreen clone) ---------- */
 
- display: flex;
- flex-direction: column;
+.febu-card.export-mode {
+    width: 1200px !important;
+    height: 675px !important;
+    max-width: none !important;
+    display: flex;
+    flex-direction: column;
 }
 
-
 .export-mode .card-main {
-
- flex: 1 1 auto;
- min-height: 0;
-
+    flex: 1 1 auto;
+    min-height: 0;
 }
 
 .export-mode .photo-section {
- width: 40%;
- min-width: 40%;
- height: auto;
- position: relative;
- overflow: hidden;
- flex-shrink: 0;
-}
-
-.export-mode .photo-section img {
- position: absolute;
- top: 0;
- left: 0;
- width: 100%;
- height: 100%;
- object-fit: cover;
- object-position: center top;
- display: block;
+    width: 40%;
+    min-width: 40%;
+    min-height: 0;
 }
 
 .export-mode .info-section {
- width: 60%;
- padding: 1.5rem;
+    width: 60%;
+    padding: 1.5rem;
 }
 
 .export-mode .info-section h2 {
- font-size: 3rem;
- line-height: .95;
- margin-bottom: .75rem;
+    font-size: 3rem;
+    line-height: .95;
+    margin-bottom: .75rem;
 }
 
 .export-mode .stars {
- font-size: 2rem;
- margin-top: .5rem;
- margin-bottom: 1.25rem;
+    font-size: 2rem;
+    margin-top: .5rem;
+    margin-bottom: 1.25rem;
 }
 
 .export-mode .field {
- margin-bottom: .75rem;
+    margin-bottom: .75rem;
 }
 
 .export-mode .field strong {
- font-size: 1rem;
+    font-size: 1rem;
 }
 
 .export-mode .field span {
- font-size: 1.35rem;
- line-height: 1.2;
+    font-size: 1.35rem;
+    line-height: 1.2;
 }
 
 .export-mode .card-header {
- font-size: 2rem;
- padding: 1rem 2rem;
+    font-size: 2rem;
+    padding: 1rem 2rem;
 }
 
 .export-mode .card-footer {
- font-size: 1rem;
- padding: .75rem;
+    font-size: 1rem;
+    padding: .75rem;
 }
+
+/* Fix #2: the export clone lives offscreen so the visible card never jumps */
+.febu-export-stage {
+    position: fixed;
+    top: 0;
+    left: -10000px;
+    pointer-events: none;
+}
+
+/* ---------- Mobile ---------- */
+
 @media (max-width: 768px) {
 
-    .controls {
+    .febu-controls {
         flex-direction: column;
     }
 
-    .controls select,
-    .controls input,
+    .febu-controls select,
+    .febu-controls input,
     #downloadCardBtn {
         width: 100%;
     }
 
-    .info-section {
+    .febu-card .info-section {
         padding: 1rem;
     }
 
-    .field span {
+    .febu-card .field span {
         font-size: 1.2rem;
     }
 }
 
 </style>
 
-<div class="container">
+<div class="febu-container">
 
     <h1>🦆 FEBU Adopt-A-Recruit</h1>
 
-    <div class="controls">
+    <div class="febu-controls">
 
-        <div class="controls-group">
+        <div class="febu-controls-group">
             <label for="recruitSelect">Select Recruit</label>
-
             <select id="recruitSelect">
                 <option value="">Choose a Recruit</option>
             </select>
         </div>
 
-        <div class="controls-group">
+        <div class="febu-controls-group">
             <label for="usernameInput">Username</label>
-
             <input
                 type="text"
                 id="usernameInput"
                 placeholder="Enter your username">
         </div>
 
-        <div class="controls-group">
+        <div class="febu-controls-group">
             <label>&nbsp;</label>
-            <button id="downloadCardBtn">
+            <!-- Fix #4: disabled until a recruit is chosen -->
+            <button id="downloadCardBtn" disabled>
                 📥 Download Card
             </button>
         </div>
 
     </div>
 
-    <div id="card">
+    <div id="card" class="febu-card">
 
         <div class="card-header">
             FEBU ADOPT-A-RECRUIT
@@ -281,23 +285,18 @@ share-description: Pick your favorite Oregon football recruit, create a personal
 
         <div class="card-main">
 
-            <div class="photo-section">
-                <img
-                    id="playerImage"
-  crossorigin="anonymous"
-  src="https://placehold.co/600x800/222222/ffffff?text=Recruit+Photo"
-  alt="Recruit Photo">
-            </div>
+            <!-- Fix #8: background-image instead of <img object-fit>, which html2canvas renders more reliably -->
+            <div
+                class="photo-section"
+                id="playerImage"
+                role="img"
+                aria-label="Recruit photo"></div>
 
             <div class="info-section">
 
-                <h2 id="playerName">
-                    Select a Recruit
-                </h2>
+                <h2 id="playerName">Select a Recruit</h2>
 
-                <div class="stars" id="playerStars">
-                    ★★★★★
-                </div>
+                <div class="stars" id="playerStars">★★★★★</div>
 
                 <div class="field">
                     <strong>Position</strong>
@@ -333,175 +332,213 @@ share-description: Pick your favorite Oregon football recruit, create a personal
 
 <script>
 
+const PLACEHOLDER_IMAGE =
+  'https://placehold.co/600x800/222222/ffffff?text=Recruit+Photo';
+
+const DEFAULTS = {
+  name: 'Select a Recruit',
+  stars: '★★★★★',
+  position: '-',
+  school: '-',
+  location: '-',
+  owner: 'Your Username'
+};
+
 let recruits = [];
 
-const recruitSelect =
-document.getElementById('recruitSelect');
+const recruitSelect  = document.getElementById('recruitSelect');
+const usernameInput  = document.getElementById('usernameInput');
+const downloadBtn    = document.getElementById('downloadCardBtn');
+const cardEl         = document.getElementById('card');
+const playerImageEl  = document.getElementById('playerImage');
 
-const usernameInput =
-document.getElementById('usernameInput');
+function setImage(url) {
+  playerImageEl.style.backgroundImage = 'url(' + JSON.stringify(url) + ')';
+}
+
+// Fix #5: one place to put the card back to its default state
+function resetCard() {
+  document.getElementById('playerName').textContent     = DEFAULTS.name;
+  document.getElementById('playerStars').textContent    = DEFAULTS.stars;
+  document.getElementById('playerPosition').textContent = DEFAULTS.position;
+  document.getElementById('playerSchool').textContent   = DEFAULTS.school;
+  document.getElementById('playerLocation').textContent = DEFAULTS.location;
+  setImage(PLACEHOLDER_IMAGE);
+}
+
+resetCard();
 
 fetch('{{ "/assets/data/recruits.json" | relative_url }}')
-.then(response => response.json())
-.then(data => {
+  .then(response => response.json())
+  .then(data => {
 
-  recruits = data;
+    recruits = data;
 
-  data.forEach((recruit, index) => {
+    data.forEach((recruit, index) => {
+      const option = document.createElement('option');
+      option.value = index;
+      option.textContent = recruit.name;
+      recruitSelect.appendChild(option);
+    });
 
-    const option =
-    document.createElement('option');
-
-    option.value = index;
-    option.textContent = recruit.name;
-
-    recruitSelect.appendChild(option);
-
+  })
+  .catch(error => {
+    console.error('Error loading recruits:', error);
   });
-
-})
-.catch(error => {
-  console.error('Error loading recruits:', error);
-});
 
 recruitSelect.addEventListener('change', () => {
 
-  const recruit =
-  recruits[recruitSelect.value];
+  const recruit = recruits[recruitSelect.value];
 
-  if (!recruit) return;
+  if (!recruit) {
+    resetCard();
+    downloadBtn.disabled = true;
+    return;
+  }
 
-  document.getElementById('playerName').textContent =
-  recruit.name;
+  document.getElementById('playerName').textContent     = recruit.name;
+  document.getElementById('playerPosition').textContent = recruit.position;
+  document.getElementById('playerSchool').textContent   = recruit.highSchool;
+  document.getElementById('playerLocation').textContent = recruit.location;
+  document.getElementById('playerStars').textContent    = '★'.repeat(recruit.stars);
+  setImage(recruit.image || PLACEHOLDER_IMAGE);
 
-  document.getElementById('playerPosition').textContent =
-  recruit.position;
-
-  document.getElementById('playerSchool').textContent =
-  recruit.highSchool;
-
-  document.getElementById('playerLocation').textContent =
-  recruit.location;
-
-  document.getElementById('playerImage').src =
-  recruit.image;
-
-  document.getElementById('playerStars').textContent =
-  '★'.repeat(recruit.stars);
+  downloadBtn.disabled = false;
 
 });
 
 usernameInput.addEventListener('input', () => {
-
   document.getElementById('playerOwner').textContent =
-  usernameInput.value || 'Your Username';
-
+    usernameInput.value.trim() || DEFAULTS.owner;
 });
 
-document
-.getElementById('downloadCardBtn')
-.addEventListener('click', async () => {
+/* ---------- Export helpers ---------- */
+
+// Preloads the image with CORS enabled so we can catch a blocked host
+// before html2canvas silently drops it from the PNG.
+function preloadImage(url) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('Image failed to load: ' + url));
+    img.src = url;
+  });
+}
+
+// Fix #6: iPadOS 13+ reports itself as a Mac, so also check for touch support
+function isIOSDevice() {
+  return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+
+function triggerDownload(blob, filename) {
+  const url  = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+
+  link.href = url;
+  link.download = filename;
+  link.style.display = 'none';
+
+  document.body.appendChild(link);
+  link.click();
+
+  setTimeout(() => {
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }, 100);
+}
+
+function canvasToBlob(canvas) {
+  return new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+}
+
+downloadBtn.addEventListener('click', async () => {
+
+  const recruit = recruits[recruitSelect.value];
+  if (!recruit) return;
+
+  const originalLabel = downloadBtn.textContent;
+  downloadBtn.disabled = true;
+  downloadBtn.textContent = 'Generating...';
+
+  let stage;
 
   try {
 
-    const card =
-    document.getElementById('card');
+    // Fix #3: make sure Oswald is loaded before capturing
+    await document.fonts.ready;
 
-    card.classList.add('export-mode');
+    // Make sure the photo is available with CORS before we render
+    await preloadImage(recruit.image || PLACEHOLDER_IMAGE);
 
-    let canvas;
+    // Fix #2: render an offscreen clone so the on-screen card never resizes
+    const clone = cardEl.cloneNode(true);
+    clone.removeAttribute('id');
+    clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+    clone.classList.add('export-mode');
 
-    try {
+    stage = document.createElement('div');
+    stage.className = 'febu-export-stage';
+    stage.appendChild(clone);
+    document.body.appendChild(stage);
 
-      canvas = await html2canvas(
-        card,
-        {
-          scale: 2,
-          useCORS: true,
-          allowTaint: false,
-          backgroundColor: '#0A0A0A',
-          logging: false
-        }
-      );
+    // Let the browser lay out the clone (and fonts) before capture
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
 
-    } finally {
+    const canvas = await html2canvas(clone, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: '#0A0A0A',
+      logging: false,
+      scrollX: 0,
+      scrollY: 0
+    });
 
-      card.classList.remove('export-mode');
+    const blob = await canvasToBlob(canvas);
 
+    if (!blob) {
+      alert('Unable to generate image.');
+      return;
     }
 
-    const recruitName =
-    document.getElementById('playerName')
-    .textContent
-    .replace(/\s+/g, '-')
-    .toLowerCase();
+    const safeName = recruit.name
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .toLowerCase();
 
-    canvas.toBlob(async (blob) => {
+    const file = new File(
+      [blob],
+      safeName + '-adopt-a-recruit.png',
+      { type: 'image/png' }
+    );
 
-      if (!blob) {
-        alert('Unable to generate image.');
+    // iOS / iPadOS: use the native share sheet so the image can be saved to Photos
+    if (
+      isIOSDevice() &&
+      navigator.share &&
+      navigator.canShare &&
+      navigator.canShare({ files: [file] })
+    ) {
+      try {
+        await navigator.share({
+          files: [file],
+          title: 'FEBU Adopt-A-Recruit Card'
+        });
         return;
-      }
-
-      const file = new File(
-        [blob],
-        recruitName + '-adopt-a-recruit.png',
-        {
-          type: 'image/png'
-        }
-      );
-
-      const isIOS =
-      /iPad|iPhone|iPod/.test(navigator.userAgent);
-
-      if (
-        isIOS &&
-        navigator.share &&
-        navigator.canShare &&
-        navigator.canShare({ files: [file] })
-      ) {
-
-        try {
-
-          await navigator.share({
-            files: [file],
-            title: 'FEBU Adopt-A-Recruit Card'
-          });
-
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          // User dismissed the share sheet: nothing more to do
           return;
-
-        } catch (err) {
-
-          console.log('Share cancelled');
-
         }
-
+        console.log('Share failed, falling back to download', err);
       }
+    }
 
-      // Desktop / Android download
-
-      const url =
-      URL.createObjectURL(blob);
-
-      const link =
-      document.createElement('a');
-
-      link.href = url;
-      link.download = file.name;
-      link.style.display = 'none';
-
-      document.body.appendChild(link);
-
-      link.click();
-
-      setTimeout(() => {
-
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-
-      }, 100);
-
-    }, 'image/png');
+    // Desktop / Android / fallback
+    triggerDownload(blob, file.name);
 
   } catch (error) {
 
@@ -510,6 +547,15 @@ document
     alert(
       'Unable to generate image. Check that recruit images allow cross-origin access.'
     );
+
+  } finally {
+
+    if (stage && stage.parentNode) {
+      stage.parentNode.removeChild(stage);
+    }
+
+    downloadBtn.textContent = originalLabel;
+    downloadBtn.disabled = !recruits[recruitSelect.value];
 
   }
 
