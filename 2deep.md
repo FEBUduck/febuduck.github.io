@@ -710,15 +710,9 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
  
                             const option = document.createElement('option');
  
+                            // Value only: some browsers show a label *instead of* the value,
+                            // which hides the player's name
                             option.value = p.name;
- 
-                            const bits = [];
- 
-                            if (p.number !== undefined && p.number !== null) bits.push('#' + p.number);
-                            if (p.position) bits.push(p.position);
-                            if (p.class) bits.push(p.class);
- 
-                            if (bits.length) option.label = bits.join(' • ');
  
                             list.appendChild(option);
                         });
