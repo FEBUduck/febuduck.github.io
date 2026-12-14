@@ -93,11 +93,11 @@ title: Adopt a Recruit
 }
 
 .photo-section img {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    display: block;
+ width: 100%;
+ height: 100%;
+ object-fit: cover;
+ object-position: center top;
+ display: block;
 }
 
 .info-section {
@@ -158,20 +158,24 @@ title: Adopt a Recruit
 
 }
 
-
 .export-mode .photo-section {
-
  width: 40%;
  min-width: 40%;
-
+ height: auto;
+ position: relative;
+ overflow: hidden;
+ flex-shrink: 0;
 }
 
 .export-mode .photo-section img {
-
+ position: absolute;
+ top: 0;
+ left: 0;
  width: 100%;
  height: 100%;
  object-fit: cover;
-
+ object-position: center top;
+ display: block;
 }
 
 .export-mode .info-section {
