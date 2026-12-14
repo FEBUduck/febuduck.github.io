@@ -255,12 +255,12 @@ title: Adopt a Recruit
         </div>
 
         <div class="controls-group">
-            <label for="usernameInput">Discord Username</label>
+            <label for="usernameInput">Username</label>
 
             <input
                 type="text"
                 id="usernameInput"
-                placeholder="Enter your Discord username">
+                placeholder="Enter your username">
         </div>
 
         <div class="controls-group">
