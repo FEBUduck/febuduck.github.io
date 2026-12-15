@@ -926,7 +926,7 @@ shareBtn.addEventListener('click', async () => {
 
      title: 'My FEBU 2-Deep',
 
-     text: 'Check out my Oregon Ducks 2-Deep! 🦆 #GoDucks'
+     text: 'Check out my Oregon Ducks 2-Deep! 🦆\n\nBuild yours at https://febuducks.com/2deep/'
 
     });
 
