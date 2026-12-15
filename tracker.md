@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Roster Tracker
-share-description: Track Oregon transfer portal entries, additions, NFL Draft declarations, and roster movement.
+share-description: Track Oregon transfer portal entries, additions, NFL Draft declarations, returning players, and roster movement.
 ---
  
 <style>
@@ -29,6 +29,30 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
 .rt-header h1 {
     margin: 0;
+}
+ 
+.rt-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: .5rem 1rem;
+}
+ 
+.rt-header a.rt-brand {
+    color: var(--oregon-yellow);
+    font-size: 1.25rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+ 
+.rt-header a.rt-brand:hover {
+    text-decoration: underline;
+}
+ 
+.rt-header a.rt-brand:focus-visible {
+    outline: 3px solid var(--oregon-yellow);
+    outline-offset: 2px;
 }
  
 .rt-summary {
@@ -138,6 +162,12 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rt-status-tag {
     font-weight: bold;
     color: var(--oregon-yellow);
+}
+ 
+.rt-card-brand {
+    margin-top: .5rem;
+    font-size: .8rem;
+    color: #999;
 }
  
 /* ---------- Modal ---------- */
@@ -260,7 +290,10 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
     <div class="rt-header">
  
-        <h1>Oregon Roster Tracker</h1>
+        <div class="rt-title-row">
+            <h1>Oregon Roster Tracker</h1>
+            <a class="rt-brand" href="https://febuducks.com">FEBUDucks.com</a>
+        </div>
  
         <div class="rt-summary">
             <div class="rt-summary-card">
@@ -278,6 +311,10 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
             <div class="rt-summary-card">
                 Graduated: <span id="graduatedCount">0</span>
             </div>
+ 
+            <div class="rt-summary-card">
+                Returning: <span id="returningCount">0</span>
+            </div>
         </div>
  
     </div>
@@ -288,6 +325,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         <button type="button" class="rt-filter-btn" data-filter="portal-out" aria-pressed="false">Portal Out</button>
         <button type="button" class="rt-filter-btn" data-filter="nfl-draft" aria-pressed="false">NFL Draft</button>
         <button type="button" class="rt-filter-btn" data-filter="graduated" aria-pressed="false">Graduated</button>
+        <button type="button" class="rt-filter-btn" data-filter="returning" aria-pressed="false">Returning</button>
     </div>
  
     <div id="trackerFeed" aria-live="polite">
@@ -367,7 +405,8 @@ function formatType(type) {
         'portal-in': 'Portal Addition',
         'portal-out': 'Portal Departure',
         'nfl-draft': 'NFL Draft Declaration',
-        'graduated': 'Graduated'
+        'graduated': 'Graduated',
+        'returning': 'Returning'
     };
  
     return labels[type] || type;
@@ -490,6 +529,7 @@ function updateSummary() {
     document.getElementById('outgoingCount').textContent  = count('portal-out');
     document.getElementById('nflCount').textContent       = count('nfl-draft');
     document.getElementById('graduatedCount').textContent = count('graduated');
+    document.getElementById('returningCount').textContent = count('returning');
 }
  
 /* ---------- Feed ---------- */
@@ -541,6 +581,8 @@ function renderFeed() {
         const dateText = formatDate(player.date);
  
         if (dateText) status.appendChild(el('div', '', dateText));
+ 
+        status.appendChild(el('div', 'rt-card-brand', 'FEBUDucks.com'));
  
         card.appendChild(status);
  
