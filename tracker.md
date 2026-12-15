@@ -170,6 +170,18 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     color: #999;
 }
  
+.rt-entry-green {
+    background: var(--oregon-green);
+}
+ 
+.rt-entry-green .rt-entry-status {
+    background: rgba(0,0,0,.2);
+}
+ 
+.rt-entry-green .rt-card-brand {
+    color: #ccc;
+}
+ 
 /* ---------- Modal ---------- */
  
 .rt-modal {
@@ -550,7 +562,8 @@ function renderFeed() {
     data.forEach(player => {
  
         // Keyboard-accessible clickable card
-        const card = el('div', 'rt-entry');
+        const isGreen = player.type === 'returning' || player.type === 'portal-in';
+        const card = el('div', isGreen ? 'rt-entry rt-entry-green' : 'rt-entry');
  
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
