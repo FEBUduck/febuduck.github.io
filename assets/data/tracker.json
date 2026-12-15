@@ -5,7 +5,8 @@
     "yearsRemaining": 1,
     "type": "returning",
     "date": "2026-12-14",
-    "image": "/assets/img/tracker/dante.png"
+    "image": "/assets/img/tracker/dante.png",
+    "source": "https://www.espn.com/college-football/story/_/id/50784427/qb-dante-moore-returning-oregon-ducks-2027-season"
   },
   {
     "name": "A.J. Pugliano",
@@ -15,7 +16,8 @@
     "date": "2026-12-09",
     "from": "Oregon",
     "to": "TBD",
-    "image": "/assets/img/tracker/pugliano.webp"
+    "image": "/assets/img/tracker/pugliano.webp",
+    "source": "https://x.com/TransferPortal/status/2130722850168271152"
   },
     {
     "name": "Bear Alexander",
