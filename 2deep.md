@@ -332,9 +332,17 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
             <input type="text" id="deepUser" placeholder="Enter your username" maxlength="30">
         </div>
  
-        <button type="button" class="deep-btn" id="deepDownload" disabled>📥 Download 2-Deep</button>
- 
-        <button type="button" class="deep-btn secondary" id="deepReset">Reset</button>
+        <button type="button" class="deep-btn" id="deepDownload" disabled>
+  📥 Download 2-Deep
+</button>
+
+<button type="button" class="deep-btn" id="deepShare" disabled>
+  📤 Share 2-Deep
+</button>
+
+<button type="button" class="deep-btn secondary" id="deepReset">
+  Reset
+</button>
  
     </div>
  
@@ -431,9 +439,10 @@ SECTIONS.forEach(s =>
             allSlots.push(pos.k + '-1', pos.k + '-2');
         })));
  
-const userInput   = document.getElementById('deepUser');
+const userInput = document.getElementById('deepUser');
 const downloadBtn = document.getElementById('deepDownload');
-const resetBtn    = document.getElementById('deepReset');
+const shareBtn = document.getElementById('deepShare');
+const resetBtn = document.getElementById('deepReset');
 const countEl     = document.getElementById('deepCount');
 const byEl        = document.getElementById('deepBy');
 const cardEl      = document.getElementById('deepCard');
@@ -455,12 +464,14 @@ function filledCount() {
 }
  
 function updateCount() {
- 
-    const filled = filledCount();
- 
-    countEl.textContent = filled + ' / ' + allSlots.length + ' filled';
- 
-    downloadBtn.disabled = filled === 0;
+
+ const filled = filledCount();
+
+ countEl.textContent = filled + ' / ' + allSlots.length + ' filled';
+
+ downloadBtn.disabled = filled === 0;
+ shareBtn.disabled = filled === 0;
+
 }
  
 function updatePreviewSlot(key) {
@@ -733,123 +744,229 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
     });
  
 /* ---------- Export ---------- */
- 
-function isIOSDevice() {
-    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-}
- 
+
+// Download a generated image
 function triggerDownload(blob, filename) {
- 
-    const url  = URL.createObjectURL(blob);
-    const link = document.createElement('a');
- 
-    link.href = url;
-    link.download = filename;
-    link.style.display = 'none';
- 
-    document.body.appendChild(link);
-    link.click();
- 
-    setTimeout(() => {
-        document.body.removeChild(link);
-        URL.revokeObjectURL(url);
-    }, 100);
+
+ const url = URL.createObjectURL(blob);
+
+ const link = document.createElement('a');
+
+ link.href = url;
+ link.download = filename;
+ link.style.display = 'none';
+
+ document.body.appendChild(link);
+
+ link.click();
+
+ setTimeout(() => {
+  link.remove();
+  URL.revokeObjectURL(url);
+ }, 1000);
+
 }
- 
+
+
+/* ---------- Generate Image ---------- */
+
+async function generateImage() {
+
+ let stage;
+
+ try {
+
+  // Wait for the Oswald font to load
+  await document.fonts.ready;
+
+  // Clone the preview without changing the visible card
+  const clone = cardEl.cloneNode(true);
+
+  clone.removeAttribute('id');
+  clone.classList.add('export-mode');
+
+  // Create the offscreen export area
+  stage = document.createElement('div');
+
+  stage.className = 'export-stage';
+
+  stage.appendChild(clone);
+
+  document.body.appendChild(stage);
+
+  // Allow browser to finish rendering
+  await new Promise(resolve =>
+   requestAnimationFrame(() =>
+    requestAnimationFrame(resolve)
+   )
+  );
+
+  // Generate the image
+  const canvas = await html2canvas(clone, {
+
+   scale: 2,
+   backgroundColor: '#0A0A0A',
+   logging: false,
+   scrollX: 0,
+   scrollY: 0
+
+  });
+
+  // Convert canvas into PNG
+  const blob = await new Promise(resolve =>
+   canvas.toBlob(resolve, 'image/png')
+  );
+
+  if (!blob) {
+   throw new Error('Unable to generate image.');
+  }
+
+  // Create a safe filename
+  const safeUser = userInput.value
+   .trim()
+   .replace(/[^a-zA-Z0-9]+/g, '-')
+   .replace(/^-+|-+$/g, '')
+   .toLowerCase();
+
+  const filename =
+   'febu-2-deep' +
+   (safeUser ? '-' + safeUser : '') +
+   '.png';
+
+  // Return the generated image
+  return new File(
+   [blob],
+   filename,
+   { type: 'image/png' }
+  );
+
+ } finally {
+
+  // Remove temporary export elements
+  if (stage && stage.parentNode) {
+   stage.remove();
+  }
+
+ }
+
+}
+
+
+/* ---------- Download Button ---------- */
+
 downloadBtn.addEventListener('click', async () => {
- 
-    if (filledCount() === 0) return;
- 
-    const originalLabel = downloadBtn.textContent;
- 
-    downloadBtn.disabled = true;
-    downloadBtn.textContent = 'Generating...';
- 
-    let stage;
- 
-    try {
- 
-        // Make sure Oswald is loaded before capturing
-        await document.fonts.ready;
- 
-        // Render an offscreen, fixed-size clone so the visible card never changes
-        const clone = cardEl.cloneNode(true);
- 
-        clone.removeAttribute('id');
-        clone.classList.add('export-mode');
- 
-        stage = document.createElement('div');
-        stage.className = 'export-stage';
-        stage.appendChild(clone);
-        document.body.appendChild(stage);
- 
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
- 
-        const canvas = await html2canvas(clone, {
-            scale: 2,
-            backgroundColor: '#0A0A0A',
-            logging: false,
-            scrollX: 0,
-            scrollY: 0
-        });
- 
-        const blob = await new Promise(resolve =>
-            canvas.toBlob(resolve, 'image/png'));
- 
-        if (!blob) {
-            alert('Unable to generate image.');
-            return;
-        }
- 
-        const safeUser = userInput.value
-            .trim()
-            .replace(/[^a-zA-Z0-9]+/g, '-')
-            .replace(/^-+|-+$/g, '')
-            .toLowerCase();
- 
-        const file = new File(
-            [blob],
-            'febu-2-deep' + (safeUser ? '-' + safeUser : '') + '.png',
-            { type: 'image/png' }
-        );
- 
-        // iOS / iPadOS: native share sheet so the image can be saved to Photos
-        if (
-            isIOSDevice() &&
-            navigator.share &&
-            navigator.canShare &&
-            navigator.canShare({ files: [file] })
-        ) {
-            try {
-                await navigator.share({
-                    files: [file],
-                    title: 'My FEBU 2-Deep'
-                });
-                return;
-            } catch (err) {
-                if (err && err.name === 'AbortError') return;
-            }
-        }
- 
-        triggerDownload(blob, file.name);
- 
-    } catch (error) {
- 
-        console.error(error);
- 
-        alert('Unable to generate image. Please try again.');
- 
-    } finally {
- 
-        if (stage && stage.parentNode) {
-            stage.parentNode.removeChild(stage);
-        }
- 
-        downloadBtn.textContent = originalLabel;
-        updateCount();
+
+ if (filledCount() === 0) return;
+
+ const originalLabel = downloadBtn.textContent;
+
+ downloadBtn.disabled = true;
+ shareBtn.disabled = true;
+
+ downloadBtn.textContent = 'Generating...';
+
+ try {
+
+  // Generate the depth chart image
+  const file = await generateImage();
+
+  // Download PNG
+  triggerDownload(file, file.name);
+
+ } catch (error) {
+
+  console.error(error);
+
+  alert(
+   'Unable to generate image. Please try again.'
+  );
+
+ } finally {
+
+  downloadBtn.textContent = originalLabel;
+
+  updateCount();
+
+ }
+
+});
+
+
+/* ---------- Share Button ---------- */
+
+shareBtn.addEventListener('click', async () => {
+
+ if (filledCount() === 0) return;
+
+ const originalLabel = shareBtn.textContent;
+
+ shareBtn.disabled = true;
+ downloadBtn.disabled = true;
+
+ shareBtn.textContent = 'Preparing image...';
+
+ try {
+
+  // Generate the same image used by Download
+  const file = await generateImage();
+
+  // Check whether native file sharing is supported
+  if (
+   navigator.share &&
+   navigator.canShare &&
+   navigator.canShare({ files: [file] })
+  ) {
+
+   try {
+
+    // Open the device's native sharing menu
+    await navigator.share({
+
+     files: [file],
+
+     title: 'My FEBU 2-Deep',
+
+     text: 'Check out my Oregon Ducks 2-Deep! 🦆 #GoDucks'
+
+    });
+
+   } catch (error) {
+
+    // User canceled sharing
+    if (error.name !== 'AbortError') {
+     throw error;
     }
- 
+
+   }
+
+  } else {
+
+   // Browser doesn't support native image sharing
+   triggerDownload(file, file.name);
+
+   alert(
+    'Your depth chart has been downloaded! ' +
+    'You can now upload it to X, Discord, or anywhere else.'
+   );
+
+  }
+
+ } catch (error) {
+
+  console.error(error);
+
+  alert(
+   'Unable to share your image. Please try downloading it instead.'
+  );
+
+ } finally {
+
+  shareBtn.textContent = originalLabel;
+
+  updateCount();
+
+ }
+
 });
  
 </script>
