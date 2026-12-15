@@ -257,6 +257,22 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rt-modal-details p {
     margin: 0 0 .5rem;
 }
+
+#rtModalSource {
+ color: var(--oregon-yellow);
+ font-weight: bold;
+ text-decoration: none;
+}
+
+#rtModalSource:hover {
+ text-decoration: underline;
+}
+
+#rtModalSource:focus-visible {
+ outline: 2px solid var(--oregon-yellow);
+ outline-offset: 3px;
+}
+
  
 /* ---------- Mobile ---------- */
  
@@ -389,6 +405,18 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
                     <strong>To:</strong>
                     <span id="modalTo"></span>
                 </p>
+
+               <p id="rtSourceRow" hidden>
+    <strong>Source:</strong>
+    <a
+    id="rtModalSource"
+    href="#"
+    target="_blank"
+    rel="noopener noreferrer"
+    >
+    View Original Report ↗
+    </a>
+    </p>
  
             </div>
  
@@ -672,6 +700,29 @@ function openModal(player) {
     setDetail('modalDate', formatDate(player.date));
     setDetail('modalFrom', player.from);
     setDetail('modalTo', player.to);
+// Player source link
+const sourceRow = document.getElementById('rtSourceRow');
+const sourceLink = document.getElementById('rtModalSource');
+
+let sourceUrl = '';
+
+try {
+  const url = new URL(player.source || '');
+
+  if (url.protocol === 'https:' || url.protocol === 'http:') {
+    sourceUrl = url.href;
+  }
+} catch (e) {
+  // Missing or invalid source
+}
+
+if (sourceUrl) {
+  sourceLink.href = sourceUrl;
+  sourceRow.hidden = false;
+} else {
+  sourceLink.removeAttribute('href');
+  sourceRow.hidden = true;
+}
  
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
