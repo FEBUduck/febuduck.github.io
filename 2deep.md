@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Build Your 2-Deep
-share-description: Build your own Oregon Ducks two-deep depth chart and save it as a shareable image for the FEBU community!
+title: Build Your 3-Deep
+share-description: Build your own Oregon Ducks three-deep depth chart and save it as a shareable image for the FEBU community!
 ---
  
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -321,9 +321,9 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
  
 <div class="deep-container">
  
-    <h1>🦆 Build Your 2-Deep</h1>
+    <h1>🦆 Build Your 3-Deep</h1>
  
-    <p>Fill in your starter (1) and backup (2) at every spot, then save your depth chart as an image to share.</p>
+    <p>Fill in your starter (1) and backup (2) at every spot, then share or save your depth chart .</p>
  
     <div class="deep-top">
  
@@ -333,11 +333,11 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
         </div>
  
         <button type="button" class="deep-btn" id="deepDownload" disabled>
-  📥 Download 2-Deep
+  📥 Download 3-Deep
 </button>
 
 <button type="button" class="deep-btn" id="deepShare" disabled>
-  📤 Share 2-Deep
+  📤 Share 3-Deep
 </button>
 
 <button type="button" class="deep-btn secondary" id="deepReset">
@@ -364,7 +364,7 @@ share-description: Build your own Oregon Ducks two-deep depth chart and save it 
     <div id="deepCard" class="deep-card">
  
         <div class="deep-card-header">
-            <span class="deep-title">FEBU 2-DEEP</span>
+            <span class="deep-title">FEBU 3-DEEP</span>
             <span class="deep-by" id="deepBy" hidden></span>
         </div>
  
@@ -436,7 +436,7 @@ const allSlots = [];
 SECTIONS.forEach(s =>
     s.rows.forEach(row =>
         row.forEach(pos => {
-            allSlots.push(pos.k + '-1', pos.k + '-2');
+            allSlots.push(pos.k + '-1', pos.k + '-2', pos.k + '-3');
         })));
  
 const userInput = document.getElementById('deepUser');
@@ -546,7 +546,7 @@ function buildEditor() {
  
                 box.appendChild(el('div', 'deep-pos-label', pos.l));
  
-                [1, 2].forEach(n => {
+                [1, 2, 3].forEach(n => {
  
                     const key = pos.k + '-' + n;
  
@@ -554,9 +554,9 @@ function buildEditor() {
  
                     input.type = 'text';
                     input.maxLength = 30;
-                    input.placeholder = n === 1 ? 'Starter' : 'Backup';
+                    input.placeholder = n === 1 ? 'Starter' : n === 2 ? 'Backup' : '3rd String';
                     input.setAttribute('list', 'roster-' + pos.k);
-                    input.setAttribute('aria-label', pos.l + (n === 1 ? ' starter' : ' backup'));
+                    input.setAttribute('aria-label', pos.l + (n === 1 ? ' starter' : n === 2 ? ' backup' : ' third string'));
                     input.autocomplete = 'off';
  
                     input.addEventListener('input', () => {
@@ -601,7 +601,7 @@ function buildPreview() {
  
                 cell.appendChild(el('div', 'deep-cell-label', pos.l));
  
-                [1, 2].forEach(n => {
+                [1, 2, 3].forEach(n => {
  
                     const key = pos.k + '-' + n;
  
@@ -829,7 +829,7 @@ async function generateImage() {
    .toLowerCase();
 
   const filename =
-   'febu-2-deep' +
+   'febu-3-deep' +
    (safeUser ? '-' + safeUser : '') +
    '.png';
 
@@ -924,9 +924,9 @@ shareBtn.addEventListener('click', async () => {
 
      files: [file],
 
-     title: 'My FEBU 2-Deep',
+     title: 'My FEBU 3-Deep',
 
-     text: 'Check out my Oregon Ducks 2-Deep! 🦆\n\nBuild yours at https://febuducks.com/2deep/'
+     text: 'Check out my Oregon Ducks 3-Deep! 🦆\n\nBuild yours at https://febuducks.com/2deep/'
 
     });
 
