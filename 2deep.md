@@ -323,7 +323,7 @@ share-description: Build your own Oregon Ducks three-deep depth chart and save i
  
     <h1>🦆 Build Your 3-Deep</h1>
  
-    <p>Fill in your starter (1) and backup (2) at every spot, then share or save your depth chart .</p>
+    <p>Fill in your starter (1), backup (2), and third-string player (3) at every position, then download or share your depth chart.</p>
  
     <div class="deep-top">
  
