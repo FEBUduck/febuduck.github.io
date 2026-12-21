@@ -64,8 +64,27 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
 .rt-summary-card {
     background: rgba(255,255,255,.1);
+    color: inherit;
+    border: none;
+    font: inherit;
+    cursor: pointer;
     padding: .75rem 1rem;
     border-radius: 6px;
+}
+ 
+.rt-summary-card:hover {
+    background: rgba(255,255,255,.2);
+}
+ 
+.rt-summary-card.active {
+    background: var(--oregon-yellow);
+    color: #111;
+    font-weight: bold;
+}
+ 
+.rt-summary-card:focus-visible {
+    outline: 3px solid var(--oregon-yellow);
+    outline-offset: 2px;
 }
  
 .rt-filters {
@@ -101,6 +120,44 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     padding: 2rem 1rem;
     text-align: center;
     color: #666;
+}
+ 
+.rt-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+}
+ 
+.rt-search-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+ 
+.rt-search,
+.rt-select {
+    background: #fff;
+    color: #111;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    padding: .65rem .9rem;
+    font: inherit;
+}
+ 
+.rt-search {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+ 
+.rt-search:focus-visible,
+.rt-select:focus-visible {
+    outline: 3px solid var(--oregon-yellow);
+    outline-offset: 2px;
+    border-color: var(--oregon-green);
 }
  
 /* ---------- Feed entries ---------- */
@@ -271,7 +328,33 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
 #rtModalMeta {
     color: #ccc;
-    margin-bottom: 1rem;
+    margin-bottom: .75rem;
+}
+ 
+.rt-copy {
+    background: var(--oregon-yellow);
+    color: #111;
+    border: none;
+    border-radius: 6px;
+    padding: .4rem .9rem;
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+ 
+.rt-copy:hover {
+    background: #fff;
+}
+ 
+.rt-copy:focus-visible {
+    outline: 3px solid var(--oregon-yellow);
+    outline-offset: 2px;
+}
+ 
+.rt-copy-note {
+    margin-left: .75rem;
+    color: #ccc;
+    font-size: .9rem;
 }
  
 .rt-modal-details {
@@ -347,25 +430,25 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         </div>
  
         <div class="rt-summary">
-            <div class="rt-summary-card">
+            <button type="button" class="rt-summary-card" data-filter="portal-in" aria-pressed="false">
                 Incoming: <span id="incomingCount">0</span>
-            </div>
+            </button>
  
-            <div class="rt-summary-card">
+            <button type="button" class="rt-summary-card" data-filter="portal-out" aria-pressed="false">
                 Outgoing: <span id="outgoingCount">0</span>
-            </div>
+            </button>
  
-            <div class="rt-summary-card">
+            <button type="button" class="rt-summary-card" data-filter="nfl-draft" aria-pressed="false">
                 NFL: <span id="nflCount">0</span>
-            </div>
+            </button>
  
-            <div class="rt-summary-card">
+            <button type="button" class="rt-summary-card" data-filter="graduated" aria-pressed="false">
                 Graduated: <span id="graduatedCount">0</span>
-            </div>
+            </button>
  
-            <div class="rt-summary-card">
+            <button type="button" class="rt-summary-card" data-filter="returning" aria-pressed="false">
                 Returning: <span id="returningCount">0</span>
-            </div>
+            </button>
         </div>
  
     </div>
@@ -377,6 +460,16 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         <button type="button" class="rt-filter-btn" data-filter="nfl-draft" aria-pressed="false">NFL Draft</button>
         <button type="button" class="rt-filter-btn" data-filter="graduated" aria-pressed="false">Graduated</button>
         <button type="button" class="rt-filter-btn" data-filter="returning" aria-pressed="false">Returning</button>
+    </div>
+ 
+    <div class="rt-search-row">
+        <label class="rt-sr-only" for="rtSearch">Search players</label>
+        <input type="search" id="rtSearch" class="rt-search" placeholder="Search players or schools" autocomplete="off">
+ 
+        <label class="rt-sr-only" for="rtPosition">Filter by position</label>
+        <select id="rtPosition" class="rt-select">
+            <option value="">All positions</option>
+        </select>
     </div>
  
     <div id="trackerFeed" aria-live="polite">
@@ -395,6 +488,8 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
                 <div>
                     <h2 id="rtModalName"></h2>
                     <div id="rtModalMeta"></div>
+                    <button type="button" class="rt-copy" id="rtCopyLink">Copy link</button>
+                    <span class="rt-copy-note" id="rtCopyNote" role="status" aria-live="polite"></span>
                 </div>
  
                 <button type="button" class="rt-close" id="rtModalClose" aria-label="Close">&times;</button>
@@ -447,11 +542,17 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 let trackerData = [];
 let currentFilter = 'all';
 let lastFocused = null;
+let searchTerm = '';
+let positionFilter = '';
  
 const feed        = document.getElementById('trackerFeed');
 const modal       = document.getElementById('playerModal');
 const modalClose  = document.getElementById('rtModalClose');
 const modalImage  = document.getElementById('rtModalImage');
+const copyBtn     = document.getElementById('rtCopyLink');
+const copyNote    = document.getElementById('rtCopyNote');
+const searchInput = document.getElementById('rtSearch');
+const positionSelect = document.getElementById('rtPosition');
  
 /* ---------- Helpers ---------- */
  
@@ -544,6 +645,100 @@ function makePhoto(player) {
     return wrap;
 }
  
+/* ---------- Search + position ---------- */
+ 
+// "DL/OLB" counts as both DL and OLB
+function positionsOf(player) {
+ 
+    return String(player.position || '')
+        .split('/')
+        .map(t => t.trim().toUpperCase())
+        .filter(Boolean);
+}
+ 
+function buildPositionOptions() {
+ 
+    const set = new Set();
+ 
+    trackerData.forEach(p => positionsOf(p).forEach(pos => set.add(pos)));
+ 
+    Array.from(set).sort().forEach(pos => {
+        const opt = document.createElement('option');
+        opt.value = pos;
+        opt.textContent = pos;
+        positionSelect.appendChild(opt);
+    });
+}
+ 
+function matchesSearch(player) {
+ 
+    const term = searchTerm.trim().toLowerCase();
+ 
+    if (!term) return true;
+ 
+    return [player.name, player.position, player.from, player.to]
+        .filter(Boolean)
+        .join(' ')
+        .toLowerCase()
+        .includes(term);
+}
+ 
+/* ---------- Shareable links ---------- */
+ 
+function slugify(text) {
+ 
+    return String(text || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+}
+ 
+// Link IDs come from the player's name. If a name appears more than once,
+// the date is added so each link stays unique and doesn't shift when new entries are added.
+function assignSlugs() {
+ 
+    const counts = {};
+    const used = {};
+ 
+    trackerData.forEach(p => {
+        const base = slugify(p.name) || 'player';
+        counts[base] = (counts[base] || 0) + 1;
+    });
+ 
+    trackerData.forEach(p => {
+ 
+        const base = slugify(p.name) || 'player';
+        let slug = counts[base] > 1 ? base + '-' + (p.date || 'entry') : base;
+ 
+        if (used[slug]) slug = slug + '-' + (used[slug] + 1);
+ 
+        used[slug] = (used[slug] || 0) + 1;
+        p._slug = slug;
+    });
+}
+ 
+function hashSlug() {
+ 
+    try {
+        return decodeURIComponent(location.hash.slice(1));
+    } catch (e) {
+        return '';
+    }
+}
+ 
+function openFromHash() {
+ 
+    const slug = hashSlug();
+ 
+    if (!slug) return;
+ 
+    const player = trackerData.find(x => x._slug === slug);
+ 
+    if (player) openModal(player);
+}
+ 
 /* ---------- Data ---------- */
  
 fetch('{{ "/assets/data/tracker.json" | relative_url }}')
@@ -563,8 +758,11 @@ fetch('{{ "/assets/data/tracker.json" | relative_url }}')
             return (db ? db.getTime() : 0) - (da ? da.getTime() : 0);
         });
  
+        assignSlugs();
+        buildPositionOptions();
         updateSummary();
         renderFeed();
+        openFromHash();
     })
     .catch(error => {
  
@@ -594,12 +792,14 @@ function renderFeed() {
  
     feed.innerHTML = '';
  
-    const data = currentFilter === 'all'
-        ? trackerData
-        : trackerData.filter(x => x.type === currentFilter);
+    const data = trackerData.filter(x =>
+        (currentFilter === 'all' || x.type === currentFilter) &&
+        (!positionFilter || positionsOf(x).includes(positionFilter)) &&
+        matchesSearch(x)
+    );
  
     if (!data.length) {
-        feed.appendChild(el('div', 'rt-message', 'No entries to show.'));
+        feed.appendChild(el('div', 'rt-message', 'No entries match those filters.'));
         return;
     }
  
@@ -662,23 +862,48 @@ function renderFeed() {
     });
 }
  
-document.querySelectorAll('.rt-filter-btn').forEach(btn => {
+// Filter buttons and the summary counters share one filter
+function setFilter(filter) {
+ 
+    currentFilter = filter;
+ 
+    document.querySelectorAll('.rt-filter-btn, .rt-summary-card').forEach(b => {
+ 
+        const on = b.dataset.filter === filter;
+ 
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+ 
+    renderFeed();
+}
+ 
+document.querySelectorAll('.rt-filter-btn, .rt-summary-card').forEach(btn => {
  
     btn.addEventListener('click', () => {
  
-        document.querySelectorAll('.rt-filter-btn').forEach(b => {
-            b.classList.remove('active');
-            b.setAttribute('aria-pressed', 'false');
-        });
+        // Clicking the active counter again goes back to All
+        const isCounter = btn.classList.contains('rt-summary-card');
  
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
+        if (isCounter && btn.dataset.filter === currentFilter) {
+            setFilter('all');
+            return;
+        }
  
-        currentFilter = btn.dataset.filter;
- 
-        renderFeed();
+        setFilter(btn.dataset.filter);
     });
+});
  
+searchInput.addEventListener('input', () => {
+ 
+    searchTerm = searchInput.value;
+    renderFeed();
+});
+ 
+positionSelect.addEventListener('change', () => {
+ 
+    positionFilter = positionSelect.value;
+    renderFeed();
 });
  
 /* ---------- Modal ---------- */
@@ -749,6 +974,12 @@ function openModal(player) {
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
  
+    copyNote.textContent = '';
+ 
+    if (player._slug) {
+        history.replaceState(null, '', '#' + player._slug);
+    }
+ 
     modalClose.focus();
 }
  
@@ -756,6 +987,10 @@ function closeModal() {
  
     modal.classList.remove('open');
     document.body.style.overflow = '';
+ 
+    if (location.hash) {
+        history.replaceState(null, '', location.pathname + location.search);
+    }
  
     if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
@@ -770,6 +1005,46 @@ modal.addEventListener('click', e => {
     if (e.target === modal) closeModal();
 });
  
+copyBtn.addEventListener('click', async () => {
+ 
+    const url = location.href;
+    let ok = false;
+ 
+    try {
+        await navigator.clipboard.writeText(url);
+        ok = true;
+    } catch (e) {
+        const box = document.createElement('textarea');
+        box.value = url;
+        box.style.position = 'fixed';
+        box.style.opacity = '0';
+        document.body.appendChild(box);
+        box.select();
+        try { ok = document.execCommand('copy'); } catch (e2) {}
+        box.remove();
+    }
+ 
+    copyBtn.focus();
+    copyNote.textContent = ok ? 'Link copied!' : 'Could not copy. Copy the address bar instead.';
+ 
+    setTimeout(() => { copyNote.textContent = ''; }, 2500);
+});
+ 
+// Back/forward or a pasted link while the page is already open
+window.addEventListener('hashchange', () => {
+ 
+    const slug = hashSlug();
+ 
+    if (!slug) {
+        if (modal.classList.contains('open')) closeModal();
+        return;
+    }
+ 
+    const player = trackerData.find(x => x._slug === slug);
+ 
+    if (player) openModal(player);
+});
+ 
 document.addEventListener('keydown', e => {
  
     if (!modal.classList.contains('open')) return;
@@ -779,10 +1054,28 @@ document.addEventListener('keydown', e => {
         return;
     }
  
-    // The close button is the only focusable element, so keep focus on it
+    // Keep Tab cycling inside the popup: copy button, close button, source link
     if (e.key === 'Tab') {
-        e.preventDefault();
-        modalClose.focus();
+ 
+        const items = Array.from(modal.querySelectorAll('button, a[href]'))
+            .filter(n => !n.closest('[hidden]'));
+ 
+        if (!items.length) return;
+ 
+        const first = items[0];
+        const last  = items[items.length - 1];
+        const active = document.activeElement;
+ 
+        if (!modal.contains(active)) {
+            e.preventDefault();
+            first.focus();
+        } else if (e.shiftKey && active === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && active === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 });
  
