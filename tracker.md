@@ -170,6 +170,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     color: #999;
 }
  
+/* Returning + Portal In: green */
 .rt-entry-green {
     background: var(--oregon-green);
 }
@@ -180,6 +181,29 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
 .rt-entry-green .rt-card-brand {
     color: #ccc;
+}
+ 
+/* NFL Draft: Oregon yellow, dark text */
+.rt-entry-gold {
+    background: var(--oregon-yellow);
+    color: #111;
+}
+ 
+.rt-entry-gold .rt-entry-meta {
+    color: #2b2b2b;
+}
+ 
+.rt-entry-gold .rt-entry-status {
+    background: rgba(0,0,0,.12);
+    font-weight: bold;
+}
+ 
+.rt-entry-gold .rt-status-tag {
+    color: var(--oregon-green);
+}
+ 
+.rt-entry-gold .rt-card-brand {
+    color: #333;
 }
  
 /* ---------- Modal ---------- */
@@ -257,22 +281,21 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rt-modal-details p {
     margin: 0 0 .5rem;
 }
-
+ 
 #rtModalSource {
- color: var(--oregon-yellow);
- font-weight: bold;
- text-decoration: none;
+    color: var(--oregon-yellow);
+    font-weight: bold;
+    text-decoration: none;
 }
-
+ 
 #rtModalSource:hover {
- text-decoration: underline;
+    text-decoration: underline;
 }
-
+ 
 #rtModalSource:focus-visible {
- outline: 2px solid var(--oregon-yellow);
- outline-offset: 3px;
+    outline: 2px solid var(--oregon-yellow);
+    outline-offset: 3px;
 }
-
  
 /* ---------- Mobile ---------- */
  
@@ -405,18 +428,11 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
                     <strong>To:</strong>
                     <span id="modalTo"></span>
                 </p>
-
-               <p id="rtSourceRow" hidden>
-    <strong>Source:</strong>
-    <a
-    id="rtModalSource"
-    href="#"
-    target="_blank"
-    rel="noopener noreferrer"
-    >
-    View Original Report ↗
-    </a>
-    </p>
+ 
+                <p id="rtSourceRow" hidden>
+                    <strong>Source:</strong>
+                    <a id="rtModalSource" href="#" target="_blank" rel="noopener noreferrer">View Original Report ↗</a>
+                </p>
  
             </div>
  
@@ -591,7 +607,12 @@ function renderFeed() {
  
         // Keyboard-accessible clickable card
         const isGreen = player.type === 'returning' || player.type === 'portal-in';
-        const card = el('div', isGreen ? 'rt-entry rt-entry-green' : 'rt-entry');
+        const isGold  = player.type === 'nfl-draft';
+ 
+        const card = el('div',
+            isGreen ? 'rt-entry rt-entry-green'
+            : isGold ? 'rt-entry rt-entry-gold'
+            : 'rt-entry');
  
         card.setAttribute('role', 'button');
         card.setAttribute('tabindex', '0');
@@ -700,29 +721,30 @@ function openModal(player) {
     setDetail('modalDate', formatDate(player.date));
     setDetail('modalFrom', player.from);
     setDetail('modalTo', player.to);
-// Player source link
-const sourceRow = document.getElementById('rtSourceRow');
-const sourceLink = document.getElementById('rtModalSource');
-
-let sourceUrl = '';
-
-try {
-  const url = new URL(player.source || '');
-
-  if (url.protocol === 'https:' || url.protocol === 'http:') {
-    sourceUrl = url.href;
-  }
-} catch (e) {
-  // Missing or invalid source
-}
-
-if (sourceUrl) {
-  sourceLink.href = sourceUrl;
-  sourceRow.hidden = false;
-} else {
-  sourceLink.removeAttribute('href');
-  sourceRow.hidden = true;
-}
+ 
+    // Player source link
+    const sourceRow = document.getElementById('rtSourceRow');
+    const sourceLink = document.getElementById('rtModalSource');
+ 
+    let sourceUrl = '';
+ 
+    try {
+        const url = new URL(player.source || '');
+ 
+        if (url.protocol === 'https:' || url.protocol === 'http:') {
+            sourceUrl = url.href;
+        }
+    } catch (e) {
+        // Missing or invalid source
+    }
+ 
+    if (sourceUrl) {
+        sourceLink.href = sourceUrl;
+        sourceRow.hidden = false;
+    } else {
+        sourceLink.removeAttribute('href');
+        sourceRow.hidden = true;
+    }
  
     modal.classList.add('open');
     document.body.style.overflow = 'hidden';
