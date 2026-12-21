@@ -247,6 +247,17 @@ share-description: Build your own Oregon Ducks three-deep depth chart and save i
     color: #666;
 }
  
+/* Jersey number shown before a player's name */
+.deep-jersey {
+    color: #ddd;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+ 
+.deep-jersey:empty {
+    display: none;
+}
+ 
 .deep-card-footer {
     background: var(--oregon-green);
     text-align: center;
@@ -333,16 +344,16 @@ share-description: Build your own Oregon Ducks three-deep depth chart and save i
         </div>
  
         <button type="button" class="deep-btn" id="deepDownload" disabled>
-  📥 Download 3-Deep
-</button>
-
-<button type="button" class="deep-btn" id="deepShare" disabled>
-  📤 Share 3-Deep
-</button>
-
-<button type="button" class="deep-btn secondary" id="deepReset">
-  Reset
-</button>
+            📥 Download 3-Deep
+        </button>
+ 
+        <button type="button" class="deep-btn" id="deepShare" disabled>
+            📤 Share 3-Deep
+        </button>
+ 
+        <button type="button" class="deep-btn secondary" id="deepReset">
+            Reset
+        </button>
  
     </div>
  
@@ -429,7 +440,9 @@ const STORAGE_KEY = 'febuTwoDeep';
  
 const picks = {};          // { 'qb-1': 'Name', 'qb-2': 'Name', ... }
 const previewEls = {};     // key -> preview <span>
+const jerseyEls = {};      // key -> preview jersey number <span>
 const inputEls = {};       // key -> editor <input>
+const numbers = {};        // lowercase player name -> jersey number
  
 const allSlots = [];
  
@@ -439,10 +452,10 @@ SECTIONS.forEach(s =>
             allSlots.push(pos.k + '-1', pos.k + '-2', pos.k + '-3');
         })));
  
-const userInput = document.getElementById('deepUser');
+const userInput   = document.getElementById('deepUser');
 const downloadBtn = document.getElementById('deepDownload');
-const shareBtn = document.getElementById('deepShare');
-const resetBtn = document.getElementById('deepReset');
+const shareBtn    = document.getElementById('deepShare');
+const resetBtn    = document.getElementById('deepReset');
 const countEl     = document.getElementById('deepCount');
 const byEl        = document.getElementById('deepBy');
 const cardEl      = document.getElementById('deepCard');
@@ -464,23 +477,28 @@ function filledCount() {
 }
  
 function updateCount() {
-
- const filled = filledCount();
-
- countEl.textContent = filled + ' / ' + allSlots.length + ' filled';
-
- downloadBtn.disabled = filled === 0;
- shareBtn.disabled = filled === 0;
-
+ 
+    const filled = filledCount();
+ 
+    countEl.textContent = filled + ' / ' + allSlots.length + ' filled';
+ 
+    downloadBtn.disabled = filled === 0;
+    shareBtn.disabled = filled === 0;
 }
  
 function updatePreviewSlot(key) {
  
     const span = previewEls[key];
     const value = (picks[key] || '').trim();
+    const number = numbers[value.toLowerCase()];
  
     span.textContent = value || '—';
     span.classList.toggle('empty', !value);
+ 
+    if (jerseyEls[key]) {
+        jerseyEls[key].textContent =
+            (value && number !== undefined) ? '#' + number : '';
+    }
 }
  
 function updateBy() {
@@ -609,6 +627,12 @@ function buildPreview() {
  
                     line.appendChild(el('b', '', String(n)));
  
+                    const jersey = el('span', 'deep-jersey');
+ 
+                    jerseyEls[key] = jersey;
+ 
+                    line.appendChild(jersey);
+ 
                     const span = el('span', 'empty', '—');
  
                     previewEls[key] = span;
@@ -687,6 +711,7 @@ resetBtn.addEventListener('click', () => {
 // If /assets/data/roster.json exists, its players appear as autocomplete suggestions,
 // filtered by position group for each spot (see POS_GROUPS).
 // Format: [{ "name": "Dante Moore", "number": 5, "position": "QB", "class": "SR" }, ...]
+// A player's number shows in the preview when the typed name matches a roster name.
 // Typing any name still works, and a plain ["Name", ...] list is also accepted.
 fetch('{{ "/assets/data/roster.json" | relative_url }}')
     .then(res => {
@@ -701,6 +726,16 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
             .map(item => typeof item === 'string' ? { name: item } : item)
             .filter(p => p && p.name)
             .sort((a, b) => a.name.localeCompare(b.name));
+ 
+        // Remember jersey numbers by name
+        players.forEach(p => {
+            if (p.number !== undefined && p.number !== null && p.number !== '') {
+                numbers[String(p.name).trim().toLowerCase()] = p.number;
+            }
+        });
+ 
+        // Refresh any names already saved in the browser
+        allSlots.forEach(updatePreviewSlot);
  
         const holder = document.getElementById('rosterLists');
  
@@ -744,229 +779,203 @@ fetch('{{ "/assets/data/roster.json" | relative_url }}')
     });
  
 /* ---------- Export ---------- */
-
+ 
 // Download a generated image
 function triggerDownload(blob, filename) {
-
- const url = URL.createObjectURL(blob);
-
- const link = document.createElement('a');
-
- link.href = url;
- link.download = filename;
- link.style.display = 'none';
-
- document.body.appendChild(link);
-
- link.click();
-
- setTimeout(() => {
-  link.remove();
-  URL.revokeObjectURL(url);
- }, 1000);
-
+ 
+    const url = URL.createObjectURL(blob);
+ 
+    const link = document.createElement('a');
+ 
+    link.href = url;
+    link.download = filename;
+    link.style.display = 'none';
+ 
+    document.body.appendChild(link);
+ 
+    link.click();
+ 
+    setTimeout(() => {
+        link.remove();
+        URL.revokeObjectURL(url);
+    }, 1000);
 }
-
-
+ 
 /* ---------- Generate Image ---------- */
-
+ 
 async function generateImage() {
-
- let stage;
-
- try {
-
-  // Wait for the Oswald font to load
-  await document.fonts.ready;
-
-  // Clone the preview without changing the visible card
-  const clone = cardEl.cloneNode(true);
-
-  clone.removeAttribute('id');
-  clone.classList.add('export-mode');
-
-  // Create the offscreen export area
-  stage = document.createElement('div');
-
-  stage.className = 'export-stage';
-
-  stage.appendChild(clone);
-
-  document.body.appendChild(stage);
-
-  // Allow browser to finish rendering
-  await new Promise(resolve =>
-   requestAnimationFrame(() =>
-    requestAnimationFrame(resolve)
-   )
-  );
-
-  // Generate the image
-  const canvas = await html2canvas(clone, {
-
-   scale: 2,
-   backgroundColor: '#0A0A0A',
-   logging: false,
-   scrollX: 0,
-   scrollY: 0
-
-  });
-
-  // Convert canvas into PNG
-  const blob = await new Promise(resolve =>
-   canvas.toBlob(resolve, 'image/png')
-  );
-
-  if (!blob) {
-   throw new Error('Unable to generate image.');
-  }
-
-  // Create a safe filename
-  const safeUser = userInput.value
-   .trim()
-   .replace(/[^a-zA-Z0-9]+/g, '-')
-   .replace(/^-+|-+$/g, '')
-   .toLowerCase();
-
-  const filename =
-   'febu-3-deep' +
-   (safeUser ? '-' + safeUser : '') +
-   '.png';
-
-  // Return the generated image
-  return new File(
-   [blob],
-   filename,
-   { type: 'image/png' }
-  );
-
- } finally {
-
-  // Remove temporary export elements
-  if (stage && stage.parentNode) {
-   stage.remove();
-  }
-
- }
-
-}
-
-
-/* ---------- Download Button ---------- */
-
-downloadBtn.addEventListener('click', async () => {
-
- if (filledCount() === 0) return;
-
- const originalLabel = downloadBtn.textContent;
-
- downloadBtn.disabled = true;
- shareBtn.disabled = true;
-
- downloadBtn.textContent = 'Generating...';
-
- try {
-
-  // Generate the depth chart image
-  const file = await generateImage();
-
-  // Download PNG
-  triggerDownload(file, file.name);
-
- } catch (error) {
-
-  console.error(error);
-
-  alert(
-   'Unable to generate image. Please try again.'
-  );
-
- } finally {
-
-  downloadBtn.textContent = originalLabel;
-
-  updateCount();
-
- }
-
-});
-
-
-/* ---------- Share Button ---------- */
-
-shareBtn.addEventListener('click', async () => {
-
- if (filledCount() === 0) return;
-
- const originalLabel = shareBtn.textContent;
-
- shareBtn.disabled = true;
- downloadBtn.disabled = true;
-
- shareBtn.textContent = 'Preparing image...';
-
- try {
-
-  // Generate the same image used by Download
-  const file = await generateImage();
-
-  // Check whether native file sharing is supported
-  if (
-   navigator.share &&
-   navigator.canShare &&
-   navigator.canShare({ files: [file] })
-  ) {
-
-   try {
-
-    // Open the device's native sharing menu
-    await navigator.share({
-
-     files: [file],
-
-     title: 'My FEBU 3-Deep',
-
-     text: 'Check out my Oregon Ducks 3-Deep! 🦆\n\nBuild yours at https://febuducks.com/2deep/'
-
-    });
-
-   } catch (error) {
-
-    // User canceled sharing
-    if (error.name !== 'AbortError') {
-     throw error;
+ 
+    let stage;
+ 
+    try {
+ 
+        // Wait for the Oswald font to load
+        await document.fonts.ready;
+ 
+        // Clone the preview without changing the visible card
+        const clone = cardEl.cloneNode(true);
+ 
+        clone.removeAttribute('id');
+        clone.classList.add('export-mode');
+ 
+        // Create the offscreen export area
+        stage = document.createElement('div');
+ 
+        stage.className = 'export-stage';
+ 
+        stage.appendChild(clone);
+ 
+        document.body.appendChild(stage);
+ 
+        // Allow browser to finish rendering
+        await new Promise(resolve =>
+            requestAnimationFrame(() =>
+                requestAnimationFrame(resolve)
+            )
+        );
+ 
+        // Generate the image
+        const canvas = await html2canvas(clone, {
+            scale: 2,
+            backgroundColor: '#0A0A0A',
+            logging: false,
+            scrollX: 0,
+            scrollY: 0
+        });
+ 
+        // Convert canvas into PNG
+        const blob = await new Promise(resolve =>
+            canvas.toBlob(resolve, 'image/png')
+        );
+ 
+        if (!blob) {
+            throw new Error('Unable to generate image.');
+        }
+ 
+        // Create a safe filename
+        const safeUser = userInput.value
+            .trim()
+            .replace(/[^a-zA-Z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '')
+            .toLowerCase();
+ 
+        const filename =
+            'febu-3-deep' +
+            (safeUser ? '-' + safeUser : '') +
+            '.png';
+ 
+        // Return the generated image
+        return new File([blob], filename, { type: 'image/png' });
+ 
+    } finally {
+ 
+        // Remove temporary export elements
+        if (stage && stage.parentNode) {
+            stage.remove();
+        }
     }
-
-   }
-
-  } else {
-
-   // Browser doesn't support native image sharing
-   triggerDownload(file, file.name);
-
-   alert(
-    'Your depth chart has been downloaded! ' +
-    'You can now upload it to X, Discord, or anywhere else.'
-   );
-
-  }
-
- } catch (error) {
-
-  console.error(error);
-
-  alert(
-   'Unable to share your image. Please try downloading it instead.'
-  );
-
- } finally {
-
-  shareBtn.textContent = originalLabel;
-
-  updateCount();
-
- }
-
+}
+ 
+/* ---------- Download Button ---------- */
+ 
+downloadBtn.addEventListener('click', async () => {
+ 
+    if (filledCount() === 0) return;
+ 
+    const originalLabel = downloadBtn.textContent;
+ 
+    downloadBtn.disabled = true;
+    shareBtn.disabled = true;
+ 
+    downloadBtn.textContent = 'Generating...';
+ 
+    try {
+ 
+        // Generate the depth chart image
+        const file = await generateImage();
+ 
+        // Download PNG
+        triggerDownload(file, file.name);
+ 
+    } catch (error) {
+ 
+        console.error(error);
+ 
+        alert('Unable to generate image. Please try again.');
+ 
+    } finally {
+ 
+        downloadBtn.textContent = originalLabel;
+ 
+        updateCount();
+    }
+});
+ 
+/* ---------- Share Button ---------- */
+ 
+shareBtn.addEventListener('click', async () => {
+ 
+    if (filledCount() === 0) return;
+ 
+    const originalLabel = shareBtn.textContent;
+ 
+    shareBtn.disabled = true;
+    downloadBtn.disabled = true;
+ 
+    shareBtn.textContent = 'Preparing image...';
+ 
+    try {
+ 
+        // Generate the same image used by Download
+        const file = await generateImage();
+ 
+        // Check whether native file sharing is supported
+        if (
+            navigator.share &&
+            navigator.canShare &&
+            navigator.canShare({ files: [file] })
+        ) {
+ 
+            try {
+ 
+                // Open the device's native sharing menu
+                await navigator.share({
+                    files: [file],
+                    title: 'My FEBU 3-Deep',
+                    text: 'Check out my Oregon Ducks 3-Deep! 🦆\n\nBuild yours at https://febuducks.com/2deep/'
+                });
+ 
+            } catch (error) {
+ 
+                // User canceled sharing
+                if (error.name !== 'AbortError') {
+                    throw error;
+                }
+            }
+ 
+        } else {
+ 
+            // Browser doesn't support native image sharing
+            triggerDownload(file, file.name);
+ 
+            alert(
+                'Your depth chart has been downloaded! ' +
+                'You can now upload it to X, Discord, or anywhere else.'
+            );
+        }
+ 
+    } catch (error) {
+ 
+        console.error(error);
+ 
+        alert('Unable to share your image. Please try downloading it instead.');
+ 
+    } finally {
+ 
+        shareBtn.textContent = originalLabel;
+ 
+        updateCount();
+    }
 });
  
 </script>
