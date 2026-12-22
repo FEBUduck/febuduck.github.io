@@ -1518,6 +1518,22 @@ async function generateClassImage()
                 "text-align:center;margin-top:20px;padding:10px;" +
                 "background:#024731;color:#FEE123;font-weight:bold;" +
                 "font-size:20px;border-radius:8px;";
+ 
+            cloned.appendChild(footer);
+        }
+    });
+ 
+    const blob = await new Promise(resolve =>
+        canvas.toBlob(resolve, "image/png")
+    );
+ 
+    if(!blob)
+        throw new Error("Unable to generate image.");
+ 
+    return new File([blob], "febu-recruiting-class.png", { type: "image/png" });
+}
+ 
+async function getClassFile()
 {
     if(!classImagePromise)
         classImagePromise = generateClassImage();
