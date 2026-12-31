@@ -421,6 +421,9 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rc-wrap th, .rc-wrap td { padding: .5rem; border-bottom: 1px solid #bbb; }
 .rc-wrap thead th { background: #154733; color: #fff; }
 .rc-wrap tbody tr:last-child { font-weight: bold; }
+    .rc-wrap table { display: table; width: 100%; margin: 0; }
+.rc-wrap table th,
+.rc-wrap table td { text-align: center !important; }
 </style>
 
 <details class="rc-wrap">
