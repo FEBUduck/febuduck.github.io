@@ -37,7 +37,7 @@ Follow every move on the [Roster Tracker](https://febuducks.com/tracker).
  
 ## Staying put
  
-Quarterback Dante Moore and receiver Jeremiah McClellan are back.
+Quarterback Dante Moore and Wide Receiver Jeremiah McClellan are back.
  
 ## Still watching
  
