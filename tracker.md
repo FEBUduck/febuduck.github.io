@@ -421,16 +421,15 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rc-wrap th, .rc-wrap td { padding: .5rem; border-bottom: 1px solid #bbb; }
 .rc-wrap thead th { background: #154733; color: #fff; }
 .rc-wrap tbody tr:last-child { font-weight: bold; }
-    .rc-wrap table { display: table; width: 100%; margin: 0; }
-.rc-wrap table th,
-.rc-wrap table td { text-align: center !important; }
+.rc-wrap table { display: table; margin: 0; }
+.rc-wrap table th, .rc-wrap table td { text-align: center !important; }
 </style>
 
 <details class="rc-wrap">
     <summary>Roster Count by Position</summary>
     <table>
         <thead>
-            <tr><th>Group</th><th>2026 returners</th><th>Signees</th><th>Out</th><th>Transfers in</th><th>Projected</th></tr>
+            <tr><th>Group</th><th>2026 roster</th><th>Out</th><th>Signees</th><th>Transfers in</th><th>Projected</th></tr>
         </thead>
         <tbody id="rcBody"><tr><td colspan="6">Loading...</td></tr></tbody>
     </table>
@@ -494,8 +493,10 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         });
 
         // Out and Transfers in come from tracker.json
+        const rosterPosition = new Map(roster.map(p => [key(p.name), p.position]));
+
         latest.forEach((p, k) => {
-            const row = rows[group(p.position)];
+            const row = rows[group(rosterPosition.get(k) || p.position)];
             if (!row) return;
             if (OUT.includes(p.type)) row[2]++;
             if (p.type === 'portal-in' && !onRoster.has(k) && !signees.has(k)) row[3]++;
@@ -507,7 +508,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 
         const addRow = (label, v) => {
             const tr = body.insertRow();
-            [label, v[0], v[1], v[2], v[3], v[0] + v[1] + v[3]]
+            [label, v[0] + v[2], v[2], v[1], v[3], v[0] + v[1] + v[3]]
                 .forEach(value => tr.insertCell().textContent = value);
         };
 
