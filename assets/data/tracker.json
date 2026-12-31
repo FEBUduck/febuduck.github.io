@@ -1,4 +1,15 @@
 [ 
+    {
+    "name": "Marcus Dixon",
+    "position": "TE",
+    "yearsRemaining": 1,
+    "type": "portal-out",
+    "date": "2026-12-31",
+    "from": "Oregon",
+    "to": "TBD",
+    "image": "/assets/img/tracker/mdix.jpg",
+    "source": "https://x.com/TransferPortal/status/2138720606942310895"
+  },
              {
     "name": "Devin Brooks",
     "position": "OL",
