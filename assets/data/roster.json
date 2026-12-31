@@ -12,18 +12,6 @@
     "class": "JR"
   },
   {
-    "name": "Aaron Flowers",
-    "number": 21,
-    "position": "DB",
-    "class": "SR"
-  },
-  {
-    "name": "Aaron Scott JR.",
-    "number": 14,
-    "position": "DB",
-    "class": "SR"
-  },
-  {
     "name": "Achilles Reyna",
     "number": 1,
     "position": "DL",
@@ -276,12 +264,6 @@
     "class": "JR"
   },
   {
-    "name": "Devin Brooks",
-    "number": 53,
-    "position": "OL",
-    "class": "SR"
-  },
-  {
     "name": "Devin Jackson",
     "number": 22,
     "position": "DB",
@@ -292,12 +274,6 @@
     "number": 6,
     "position": "RB",
     "class": "JR"
-  },
-  {
-    "name": "Dillon Gresham",
-    "number": 80,
-    "position": "WR",
-    "class": "SR"
   },
   {
     "name": "Dorian Brew",
@@ -316,12 +292,6 @@
     "number": 41,
     "position": "LB",
     "class": "SO"
-  },
-  {
-    "name": "Dylan Raiola",
-    "number": 8,
-    "position": "QB",
-    "class": "SR"
   },
   {
     "name": "Dylan Williams",
@@ -390,12 +360,6 @@
     "class": "SO"
   },
   {
-    "name": "Hudson Lewis",
-    "number": 83,
-    "position": "WR",
-    "class": "SO"
-  },
-  {
     "name": "Hunter Vaughn",
     "number": 24,
     "position": "WR",
@@ -424,12 +388,6 @@
     "number": 49,
     "position": "P",
     "class": "SO"
-  },
-  {
-    "name": "Jack Ressler",
-    "number": 88,
-    "position": "WR",
-    "class": "SR"
   },
   {
     "name": "Jalen Lott",
@@ -522,22 +480,10 @@
     "class": "SO"
   },
   {
-    "name": "Markus Dixon",
-    "number": 17,
-    "position": "TE",
-    "class": "SR"
-  },
-  {
     "name": "Lex Mailangi",
     "number": 1,
     "position": "OL",
     "class": "FR"
-  },
-  {
-    "name": "Matayo Uiagalelei",
-    "number": 10,
-    "position": "LB",
-    "class": "SR"
   },
   {
     "name": "Matthew Johnson",
@@ -556,12 +502,6 @@
     "number": 1,
     "position": "DB",
     "class": "FR"
-  },
-  {
-    "name": "Messiah Hampton",
-    "number": 15,
-    "position": "WR",
-    "class": "SO"
   },
   {
     "name": "Michael Sbuttoni",
@@ -666,12 +606,6 @@
     "class": "SR"
   },
   {
-    "name": "Thomas Donkerbrook",
-    "number": 64,
-    "position": "LS",
-    "class": "SO"
-  },
-  {
     "name": "Toa Stalele",
     "number": 1,
     "position": "LB",
@@ -742,12 +676,6 @@
     "number": 30,
     "position": "DB",
     "class": "SR"
-  },
-  {
-    "name": "Xavier Lherisse",
-    "number": 20,
-    "position": "DB",
-    "class": "SO"
   },
   {
     "name": "Xavier Sabb",
