@@ -19,7 +19,7 @@ Before shifting gears completely to the offseason, Oregon closed out 2026 on a h
 Still, there isn't much time to dwell on the trophy. As the year comes to a close, these are the current portal happenings, with more to come in both addition and attrition. The window isn't open yet (it officially runs from Jan. 4 through Feb. 8), but Oregon's offseason is already moving.
  
 ## Heading out (reported or announced plans)
-[Roster Tracker](https://febuducks.com/tracker)
+
  
 * Dylan Raiola, QB
 * Brayden Platt, LB
@@ -31,6 +31,7 @@ Still, there isn't much time to dwell on the trophy. As the year comes to a clos
 * Dillon Gresham, WR
 * Jack Ressler, WR
 * A.J. Pugliano, TE
+Follow every move on the [Roster Tracker](https://febuducks.com/tracker).
  
 ## Staying put
  
