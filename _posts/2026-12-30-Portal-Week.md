@@ -31,6 +31,8 @@ Still, there isn't much time to dwell on the trophy. As the year comes to a clos
 * Dillon Gresham, WR
 * Jack Ressler, WR
 * A.J. Pugliano, TE
+
+
 Follow every move on the [Roster Tracker](https://febuducks.com/tracker).
  
 ## Staying put
