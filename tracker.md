@@ -413,6 +413,105 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         </select>
     </div>
  
+<style>
+.rc-wrap { margin-bottom: 1rem; overflow-x: auto; }
+.rc-wrap summary { background: #154733; color: #FEE123; font-weight: bold; padding: .75rem 1rem; border-radius: 6px; cursor: pointer; }
+.rc-wrap summary:focus-visible { outline: 3px solid #FEE123; outline-offset: 2px; }
+.rc-wrap table { width: 100%; border-collapse: collapse; text-align: center; }
+.rc-wrap th, .rc-wrap td { padding: .5rem; border-bottom: 1px solid #bbb; }
+.rc-wrap thead th { background: #154733; color: #fff; }
+.rc-wrap tbody tr:last-child { font-weight: bold; }
+</style>
+ 
+<details class="rc-wrap">
+    <summary>Roster Count by Position</summary>
+    <table>
+        <thead>
+            <tr><th>Group</th><th>Roster</th><th>Signees (incl.)</th><th>Out</th><th>Transfers in</th><th>Projected</th></tr>
+        </thead>
+        <tbody id="rcBody"><tr><td colspan="6">Loading...</td></tr></tbody>
+    </table>
+</details>
+ 
+<script>
+(function () {
+    const GROUPS = ['QB', 'RB', 'WR', 'TE', 'OL', 'DL', 'LB', 'DB', 'ST'];
+    const ALIASES = {
+        OT: 'OL', OG: 'OL', C: 'OL', IOL: 'OL', DT: 'DL',
+        EDGE: 'LB', OLB: 'LB', ILB: 'LB', CB: 'DB', S: 'DB',
+        K: 'ST', PK: 'ST', P: 'ST', LS: 'ST'
+    };
+    const OUT = ['portal-out', 'nfl-draft', 'graduated'];
+ 
+    // Ignores capitals, spaces and punctuation
+    const key = name => String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+ 
+    const group = position => {
+        const first = String(position || '').split('/')[0].trim().toUpperCase();
+        return ALIASES[first] || first;
+    };
+ 
+    const load = url => fetch(url).then(r => {
+        if (!r.ok) throw new Error(url + ' ' + r.status);
+        return r.json();
+    });
+ 
+    Promise.all([
+        load('{{ "/assets/data/roster.json" | relative_url }}'),
+        load('{{ "/assets/data/tracker.json" | relative_url }}'),
+        load('{{ "/assets/data/recruits.json" | relative_url }}')
+    ]).then(([roster, tracker, recruits]) => {
+ 
+        // Latest entry per player wins
+        const latest = new Map();
+        tracker.slice()
+            .sort((a, b) => String(a.date).localeCompare(String(b.date)))
+            .forEach(p => latest.set(key(p.rosterName || p.name), p));
+ 
+        const signees = new Set(recruits.map(p => key(p.name)));
+        const onRoster = new Set(roster.map(p => key(p.name)));
+ 
+        const rows = {};
+        GROUPS.forEach(g => rows[g] = [0, 0, 0, 0]);   // roster, signees, out, in
+ 
+        roster.forEach(p => {
+            const row = rows[group(p.position)];
+            if (!row) return;
+            const move = latest.get(key(p.name));
+            row[0]++;
+            if (signees.has(key(p.name))) row[1]++;
+            if (move && OUT.includes(move.type)) row[2]++;
+        });
+ 
+        latest.forEach((p, k) => {
+            const row = rows[group(p.position)];
+            if (row && p.type === 'portal-in' && !onRoster.has(k)) row[3]++;
+        });
+ 
+        const body = document.getElementById('rcBody');
+        body.textContent = '';
+        const total = [0, 0, 0, 0];
+ 
+        const addRow = (label, v) => {
+            const tr = body.insertRow();
+            [label, v[0], v[1], v[2], v[3], v[0] - v[2] + v[3]]
+                .forEach(value => tr.insertCell().textContent = value);
+        };
+ 
+        GROUPS.forEach(g => {
+            rows[g].forEach((n, i) => total[i] += n);
+            addRow(g, rows[g]);
+        });
+        addRow('Total', total);
+ 
+    }).catch(error => {
+        console.error(error);
+        document.getElementById('rcBody').innerHTML =
+            '<tr><td colspan="6">Unable to load position counts.</td></tr>';
+    });
+})();
+</script>
+ 
     <div id="trackerFeed" aria-live="polite">
         <div class="rt-message">Loading roster moves...</div>
     </div>
