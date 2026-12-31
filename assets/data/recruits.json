@@ -49,7 +49,7 @@
   },
   {
     "name": "Xavier Sabb",
-    "position": "ATH",
+    "position": "WR",
     "stars": 4,
     "highSchool": "Glassboro",
     "location": "Glassboro, NJ",
@@ -65,7 +65,7 @@
   },
   {
     "name": "Brayton Feister",
-    "position": "ATH",
+    "position": "LB",
     "stars": 4,
     "highSchool": "Massillon Washington",
     "location": "Massillon, OH",
@@ -73,7 +73,7 @@
   },
   {
     "name": "Avery Michael",
-    "position": "OT",
+    "position": "OL",
     "stars": 4,
     "highSchool": "Turlock",
     "location": "Turlock, CA",
@@ -113,7 +113,7 @@
   },
   {
     "name": "Cameron Wagner",
-    "position": "OT",
+    "position": "OL",
     "stars": 4,
     "highSchool": "St. Joseph-Ogden",
     "location": "St. Joseph, IL",
@@ -121,7 +121,7 @@
   },
   {
     "name": "Gus Corsair",
-    "position": "IOL",
+    "position": "OL",
     "stars": 4,
     "highSchool": "Hays",
     "location": "Hays, KS",
@@ -161,7 +161,7 @@
   },
   {
     "name": "Anthony Cartwright III",
-    "position": "ATH",
+    "position": "TE",
     "stars": 3,
     "highSchool": "Detroit Country Day",
     "location": "Franklin, MI",
@@ -185,7 +185,7 @@
   },
   {
     "name": "Lex Mailangi",
-    "position": "IOL",
+    "position": "OL",
     "stars": 3,
     "highSchool": "Mater Dei",
     "location": "Santa Ana, CA",
