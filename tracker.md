@@ -423,13 +423,17 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 .rc-wrap tbody tr:last-child { font-weight: bold; }
 .rc-wrap table { display: table; margin: 0; }
 .rc-wrap table th, .rc-wrap table td { text-align: center !important; }
+@media (max-width: 480px) {
+    .rc-wrap table { font-size: .8rem; }
+    .rc-wrap table th, .rc-wrap table td { padding: .4rem .2rem; }
+}
 </style>
 
 <details class="rc-wrap">
     <summary>Roster Count by Position</summary>
     <table>
         <thead>
-            <tr><th>Group</th><th>2026 roster</th><th>Out</th><th>Signees</th><th>Transfers in</th><th>Projected</th></tr>
+            <tr><th>Group</th><th>2026</th><th>Out</th><th>Signees</th><th>In</th><th>Projected</th></tr>
         </thead>
         <tbody id="rcBody"><tr><td colspan="6">Loading...</td></tr></tbody>
     </table>
