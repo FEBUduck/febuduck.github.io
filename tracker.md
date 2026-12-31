@@ -14,10 +14,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
 /* ---------- Layout ---------- */
  
-.rt-container {
-    max-width: 1400px;
-    margin: auto;
-}
+.rt-container { max-width: 1400px; margin: auto; }
  
 .rt-header {
     background: var(--oregon-green);
@@ -27,9 +24,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     margin-bottom: 1rem;
 }
  
-.rt-header h1 {
-    margin: 0;
-}
+.rt-header h1 { margin: 0; }
  
 .rt-title-row {
     display: flex;
@@ -46,9 +41,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     text-decoration: none;
 }
  
-.rt-header a.rt-brand:hover {
-    text-decoration: underline;
-}
+.rt-header a.rt-brand:hover { text-decoration: underline; }
  
 .rt-header a.rt-brand:focus-visible {
     outline: 3px solid var(--oregon-yellow);
@@ -72,9 +65,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     border-radius: 6px;
 }
  
-.rt-summary-card:hover {
-    background: rgba(255,255,255,.2);
-}
+.rt-summary-card:hover { background: rgba(255,255,255,.2); }
  
 .rt-summary-card.active {
     background: var(--oregon-yellow);
@@ -148,10 +139,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     font: inherit;
 }
  
-.rt-search {
-    flex: 1 1 220px;
-    min-width: 0;
-}
+.rt-search { flex: 1 1 220px; min-width: 0; }
  
 .rt-search:focus-visible,
 .rt-select:focus-visible {
@@ -190,22 +178,13 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     object-position: center top;
 }
  
-.rt-entry-main {
-    padding: 1rem;
-}
+.rt-entry-main { padding: 1rem; }
  
-.rt-entry-name {
-    font-size: 1.5rem;
-    font-weight: bold;
-}
+.rt-entry-name { font-size: 1.5rem; font-weight: bold; }
  
-.rt-entry-meta {
-    color: #ccc;
-}
+.rt-entry-meta { color: #ccc; }
  
-.rt-entry-meta + .rt-entry-meta {
-    margin-top: 8px;
-}
+.rt-entry-meta + .rt-entry-meta { margin-top: 8px; }
  
 .rt-entry-status {
     display: flex;
@@ -216,10 +195,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     padding: 1rem;
 }
  
-.rt-status-tag {
-    font-weight: bold;
-    color: var(--oregon-yellow);
-}
+.rt-status-tag { font-weight: bold; color: var(--oregon-yellow); }
  
 .rt-card-brand {
     margin-top: .5rem;
@@ -228,40 +204,16 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
 }
  
 /* Returning + Portal In: green */
-.rt-entry-green {
-    background: var(--oregon-green);
-}
- 
-.rt-entry-green .rt-entry-status {
-    background: rgba(0,0,0,.2);
-}
- 
-.rt-entry-green .rt-card-brand {
-    color: #ccc;
-}
+.rt-entry-green { background: var(--oregon-green); }
+.rt-entry-green .rt-entry-status { background: rgba(0,0,0,.2); }
+.rt-entry-green .rt-card-brand { color: #ccc; }
  
 /* NFL Draft: Oregon yellow, dark text */
-.rt-entry-gold {
-    background: var(--oregon-yellow);
-    color: #111;
-}
- 
-.rt-entry-gold .rt-entry-meta {
-    color: #2b2b2b;
-}
- 
-.rt-entry-gold .rt-entry-status {
-    background: rgba(0,0,0,.12);
-    font-weight: bold;
-}
- 
-.rt-entry-gold .rt-status-tag {
-    color: var(--oregon-green);
-}
- 
-.rt-entry-gold .rt-card-brand {
-    color: #333;
-}
+.rt-entry-gold { background: var(--oregon-yellow); color: #111; }
+.rt-entry-gold .rt-entry-meta { color: #2b2b2b; }
+.rt-entry-gold .rt-entry-status { background: rgba(0,0,0,.12); font-weight: bold; }
+.rt-entry-gold .rt-status-tag { color: var(--oregon-green); }
+.rt-entry-gold .rt-card-brand { color: #333; }
  
 /* ---------- Modal ---------- */
  
@@ -275,9 +227,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     overflow-y: auto;
 }
  
-.rt-modal.open {
-    display: block;
-}
+.rt-modal.open { display: block; }
  
 .rt-modal-content {
     width: min(95vw, 1000px);
@@ -299,9 +249,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     object-fit: contain;
 }
  
-.rt-modal-body {
-    padding: 1.5rem;
-}
+.rt-modal-body { padding: 1.5rem; }
  
 .rt-modal-top {
     display: flex;
@@ -310,10 +258,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     gap: 1rem;
 }
  
-.rt-modal-top h2 {
-    margin: 0 0 .25rem;
-    color: white;
-}
+.rt-modal-top h2 { margin: 0 0 .25rem; color: white; }
  
 .rt-close {
     flex-shrink: 0;
@@ -326,10 +271,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     padding: 0 .25rem;
 }
  
-#rtModalMeta {
-    color: #ccc;
-    margin-bottom: .75rem;
-}
+#rtModalMeta { color: #ccc; margin-bottom: .75rem; }
  
 .rt-copy {
     background: var(--oregon-yellow);
@@ -342,28 +284,18 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     cursor: pointer;
 }
  
-.rt-copy:hover {
-    background: #fff;
-}
+.rt-copy:hover { background: #fff; }
  
 .rt-copy:focus-visible {
     outline: 3px solid var(--oregon-yellow);
     outline-offset: 2px;
 }
  
-.rt-copy-note {
-    margin-left: .75rem;
-    color: #ccc;
-    font-size: .9rem;
-}
+.rt-copy-note { margin-left: .75rem; color: #ccc; font-size: .9rem; }
  
-.rt-modal-details {
-    margin-top: 1rem;
-}
+.rt-modal-details { margin-top: 1rem; }
  
-.rt-modal-details p {
-    margin: 0 0 .5rem;
-}
+.rt-modal-details p { margin: 0 0 .5rem; }
  
 #rtModalSource {
     color: var(--oregon-yellow);
@@ -371,13 +303,36 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
     text-decoration: none;
 }
  
-#rtModalSource:hover {
-    text-decoration: underline;
-}
+#rtModalSource:hover { text-decoration: underline; }
  
 #rtModalSource:focus-visible {
     outline: 2px solid var(--oregon-yellow);
     outline-offset: 3px;
+}
+ 
+/* ---------- Watermark ---------- */
+ 
+.rt-entry-photo img.rt-watermark,
+.rt-modal-content img.rt-watermark {
+    position: absolute;
+    inset: auto 8px 8px auto;
+    width: 30%;
+    height: auto;
+    margin: 0;
+    opacity: .6;
+    pointer-events: none;
+}
+ 
+.rt-photo-wrap {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+}
+ 
+.rt-photo-wrap:has(#rtModalImage[hidden]),
+.rt-modal-content img[hidden] {
+    display: none;
 }
  
 /* ---------- Mobile ---------- */
@@ -392,15 +347,9 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         gap: 0;
     }
  
-    .rt-entry-photo {
-        grid-area: image;
-        min-height: 110px;
-    }
+    .rt-entry-photo { grid-area: image; min-height: 110px; }
  
-    .rt-entry-main {
-        grid-area: info;
-        padding: 12px;
-    }
+    .rt-entry-main { grid-area: info; padding: 12px; }
  
     .rt-entry-status {
         grid-area: status;
@@ -409,13 +358,9 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
         border-top: 1px solid rgba(255,255,255,.1);
     }
  
-    .rt-entry-name {
-        font-size: 1.25rem;
-    }
+    .rt-entry-name { font-size: 1.25rem; }
  
-    .rt-modal {
-        padding: 1rem;
-    }
+    .rt-modal { padding: 1rem; }
 }
  
 </style>
@@ -433,19 +378,15 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
             <button type="button" class="rt-summary-card" data-filter="portal-in" aria-pressed="false">
                 Incoming: <span id="incomingCount">0</span>
             </button>
- 
             <button type="button" class="rt-summary-card" data-filter="portal-out" aria-pressed="false">
                 Outgoing: <span id="outgoingCount">0</span>
             </button>
- 
             <button type="button" class="rt-summary-card" data-filter="nfl-draft" aria-pressed="false">
                 NFL: <span id="nflCount">0</span>
             </button>
- 
             <button type="button" class="rt-summary-card" data-filter="graduated" aria-pressed="false">
                 Graduated: <span id="graduatedCount">0</span>
             </button>
- 
             <button type="button" class="rt-summary-card" data-filter="returning" aria-pressed="false">
                 Returning: <span id="returningCount">0</span>
             </button>
@@ -495,40 +436,21 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
                 <button type="button" class="rt-close" id="rtModalClose" aria-label="Close">&times;</button>
             </div>
  
-            <img id="rtModalImage" alt="">
+            <div class="rt-photo-wrap">
+                <img id="rtModalImage" alt="">
+                <img class="rt-watermark" src="{{ '/assets/images/water.png' | relative_url }}" alt="">
+            </div>
  
             <div class="rt-modal-details">
- 
-                <p>
-                    <strong>Position:</strong>
-                    <span id="modalPosition"></span>
-                </p>
- 
-                <p>
-                    <strong>Years Remaining:</strong>
-                    <span id="modalYears"></span>
-                </p>
- 
-                <p>
-                    <strong>Date:</strong>
-                    <span id="modalDate"></span>
-                </p>
- 
-                <p>
-                    <strong>From:</strong>
-                    <span id="modalFrom"></span>
-                </p>
- 
-                <p>
-                    <strong>To:</strong>
-                    <span id="modalTo"></span>
-                </p>
- 
+                <p><strong>Position:</strong> <span id="modalPosition"></span></p>
+                <p><strong>Years Remaining:</strong> <span id="modalYears"></span></p>
+                <p><strong>Date:</strong> <span id="modalDate"></span></p>
+                <p><strong>From:</strong> <span id="modalFrom"></span></p>
+                <p><strong>To:</strong> <span id="modalTo"></span></p>
                 <p id="rtSourceRow" hidden>
                     <strong>Source:</strong>
                     <a id="rtModalSource" href="#" target="_blank" rel="noopener noreferrer">View Original Report ↗</a>
                 </p>
- 
             </div>
  
         </div>
@@ -636,10 +558,14 @@ function makePhoto(player) {
         img.alt = player.name || '';
         img.loading = 'lazy';
  
-        // If the photo fails, fall back to the dark placeholder background
-        img.addEventListener('error', () => img.remove());
+        const mark = el('img', 'rt-watermark');
+        mark.src = '{{ "/assets/images/water.png" | relative_url }}';
+        mark.alt = '';
  
-        wrap.appendChild(img);
+        // If the photo fails, fall back to the dark placeholder background
+        img.addEventListener('error', () => { img.remove(); mark.remove(); });
+ 
+        wrap.append(img, mark);
     }
  
     return wrap;
@@ -695,28 +621,32 @@ function slugify(text) {
         .replace(/^-+|-+$/g, '');
 }
  
-// Link IDs come from the player's name. If a name appears more than once,
-// the date is added so each link stays unique and doesn't shift when new entries are added.
+// The oldest entry for a name keeps the plain link; later ones add the date.
+// Dated links also work as aliases, so previously shared links still open.
 function assignSlugs() {
  
-    const counts = {};
-    const used = {};
+    const used = new Set();
  
-    trackerData.forEach(p => {
-        const base = slugify(p.name) || 'player';
-        counts[base] = (counts[base] || 0) + 1;
-    });
- 
-    trackerData.forEach(p => {
+    // trackerData is newest first, so walk it oldest first
+    trackerData.slice().reverse().forEach(p => {
  
         const base = slugify(p.name) || 'player';
-        let slug = counts[base] > 1 ? base + '-' + (p.date || 'entry') : base;
+        const dated = base + '-' + (p.date || 'entry');
+        let slug = used.has(base) ? dated : base;
+        let n = 2;
  
-        if (used[slug]) slug = slug + '-' + (used[slug] + 1);
+        while (used.has(slug)) slug = dated + '-' + n++;
  
-        used[slug] = (used[slug] || 0) + 1;
+        used.add(slug);
         p._slug = slug;
+        p._alias = dated;
     });
+}
+ 
+function findBySlug(slug) {
+ 
+    return trackerData.find(x => x._slug === slug) ||
+           trackerData.find(x => x._alias === slug);
 }
  
 function hashSlug() {
@@ -734,7 +664,7 @@ function openFromHash() {
  
     if (!slug) return;
  
-    const player = trackerData.find(x => x._slug === slug);
+    const player = findBySlug(slug);
  
     if (player) openModal(player);
 }
@@ -1040,7 +970,7 @@ window.addEventListener('hashchange', () => {
         return;
     }
  
-    const player = trackerData.find(x => x._slug === slug);
+    const player = findBySlug(slug);
  
     if (player) openModal(player);
 });
