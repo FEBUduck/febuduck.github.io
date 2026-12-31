@@ -438,7 +438,7 @@ share-description: Track Oregon transfer portal entries, additions, NFL Draft de
  
             <div class="rt-photo-wrap">
                 <img id="rtModalImage" alt="">
-                <img class="rt-watermark" src="{{ '/assets/images/water.png' | relative_url }}" alt="">
+                <img class="rt-watermark" src="{{ '/assets/img/water.png' | relative_url }}" alt="">
             </div>
  
             <div class="rt-modal-details">
@@ -559,7 +559,7 @@ function makePhoto(player) {
         img.loading = 'lazy';
  
         const mark = el('img', 'rt-watermark');
-        mark.src = '{{ "/assets/images/water.png" | relative_url }}';
+        mark.src = '{{ "/assets/img/water.png" | relative_url }}';
         mark.alt = '';
  
         // If the photo fails, fall back to the dark placeholder background
