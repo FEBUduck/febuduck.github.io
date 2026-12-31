@@ -1,6 +1,6 @@
 ---
 layout: post
-title: Early Exits Tracking Oregon’s Pre-Portal Movemen
+title: Early Exits Tracking Oregon’s Pre-Portal Movement
 subtitle:  Confirmed departures, key returners, and the rumors to keep an eye on before Jan. 4.
 cover-img: /assets/img/portalban.webp
 thumbnail-img: /assets/img/portalth.webp
